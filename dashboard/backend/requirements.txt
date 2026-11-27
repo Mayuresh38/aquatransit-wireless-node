@@ -1,0 +1,4 @@
+# AquaTransit SCADA Backend Dependencies
+# Note: The server is built primarily using Python's standard library (http.server, sqlite3, hashlib, json).
+# The following libraries are used for automated test suites and extended HTTP operations:
+requests>=2.28.0

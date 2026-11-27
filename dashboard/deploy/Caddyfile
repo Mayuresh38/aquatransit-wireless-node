@@ -1,0 +1,13 @@
+# AquaTransit SCADA Caddyfile (Automatic HTTPS & Custom Domain)
+scada.example.com {
+    reverse_proxy 127.0.0.1:5000 {
+        header_up Host {host}
+        header_up X-Real-IP {remote_host}
+    }
+
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy no-referrer
+    }
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaTransit | Terms and Conditions of Operation</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b1018;
+  --panel: #111826;
+  --line: #1e2a3a;
+  --text: #e8eef6;
+  --muted: #8a97a8;
+  --faint: #5b6879;
+  --accent: #38bdf8;
+  --mono: 'JetBrains Mono', Consolas, monospace;
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.6;
+  padding: 32px 20px;
+}
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+}
+.header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--faint);
+  margin-top: 6px;
+}
+.section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+p {
+  font-size: 13px;
+  color: #cbd5e1;
+  margin-bottom: 12px;
+}
+ul {
+  padding-left: 20px;
+  margin-bottom: 12px;
+}
+li {
+  font-size: 13px;
+  color: #cbd5e1;
+  margin-bottom: 6px;
+}
+.back-link {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 10px;
+}
+.back-link:hover {
+  text-decoration: underline;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>AquaTransit Operating Terms and Conditions</h1>
+    <div class="meta">DOCUMENT REF: TERMS-OPS-2026-V4 | STANDARD: RDSO / BIS IS 10500:2012</div>
+  </div>
+
+  <div class="section">
+    <h2>1. General System Overview</h2>
+    <p>These Terms and Conditions define the operational parameters, operator liabilities, and safety protocols governing the AquaTransit SCADA water quality monitoring network. Deployment and monitoring of AquaTransit nodes implies strict adherence to municipal water safety standards and authorized engineering practices.</p>
+  </div>
+
+  <div class="section">
+    <h2>2. Automated Hardware Safety Interlocking</h2>
+    <p>AquaTransit nodes are programmed with fail-safe automated physical solenoid interlocks. If water quality exceeds acceptable thresholds (WQI >= 75.0, pH outside 6.5 to 8.5, Turbidity > 5.0 NTU, or TDS > 2000 PPM), the hardware interlock triggers immediately (within 10 milliseconds) to halt supply to consumer hydrants. Operators are prohibited from bypassing physical interlocks without verifying water safety using independent laboratory assays.</p>
+  </div>
+
+  <div class="section">
+    <h2>3. Calibration and Maintenance Requirements</h2>
+    <p>To preserve analytical precision, probe arrays must undergo mandatory calibration cycles:</p>
+    <ul>
+      <li>pH Probes: 3-point buffer calibration (pH 4.01, 7.00, 10.01) conducted bi-weekly.</li>
+      <li>TDS Probes: Reference standard solution calibration conducted monthly.</li>
+      <li>Turbidity Optical Elements: Optical baseline zeroing and cuvette cleansing conducted bi-weekly.</li>
+      <li>Temperature Sensors: Verification against standard reference thermometer quarterly.</li>
+    </ul>
+    <p>Failure to maintain calibrated sensors invalidates the automated WQI compliance guarantee.</p>
+  </div>
+
+  <div class="section">
+    <h2>4. Operator Authorization and Audit Accountability</h2>
+    <p>All manual commands issued via the Web CLI or Mobile Portal (such as VALVE_LOCKDOWN, VALVE_RESTORE, or CAL_RESET) are permanently recorded in the local tamper-evident audit database with the operator call-sign and timestamp. Falsifying operator identities or disabling automated safety warnings constitutes an administrative safety violation.</p>
+  </div>
+
+  <div class="section">
+    <h2>5. Disclaimer of Upstream Supply Liability</h2>
+    <p>AquaTransit serves as a monitoring, classification, and rapid isolation system. The software and hardware developers bear no liability for upstream water source contamination, municipal pipeline structural failures, or damage arising from unauthorized hardware modifications.</p>
+  </div>
+
+  <div class="section">
+    <h2>6. Governing Standards and Jurisdiction</h2>
+    <p>System operational thresholds and WQI weighting algorithms conform to Bureau of Indian Standards (BIS IS 10500:2012 Drinking Water Specification) and relevant transit infrastructure directives.</p>
+  </div>
+
+  <a href="/" class="back-link">&larr; Return to Central SCADA Console</a>
+</div>
+</body>
+</html>

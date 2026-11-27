@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "author": "AquaTransit",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-text",
+      "id": "lbl_title",
+      "top": -80,
+      "left": -60,
+      "attrs": { "text": "=== AQUATRANSIT 100% WIRELESS SCADA NODE ===" }
+    },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": -60, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled", "top": 0, "left": 160, "attrs": { "i2cAddress": "0x3c" } },
+
+    { "type": "wokwi-led", "id": "led_valve", "top": -40, "left": 160, "attrs": { "color": "green", "label": "Valve (26)" } },
+
+    { "type": "wokwi-text", "id": "lbl_ph", "top": 360, "left": -260, "attrs": { "text": "pH Sensor (34)" } },
+    { "type": "wokwi-potentiometer", "id": "pot_ph", "top": 280, "left": -260, "attrs": {} },
+    { "type": "wokwi-text", "id": "lbl_tds", "top": 360, "left": -140, "attrs": { "text": "TDS Sensor (35)" } },
+    { "type": "wokwi-potentiometer", "id": "pot_tds", "top": 280, "left": -140, "attrs": {} },
+    { "type": "wokwi-text", "id": "lbl_turb", "top": 360, "left": -20, "attrs": { "text": "Turbidity (32)" } },
+    { "type": "wokwi-potentiometer", "id": "pot_turb", "top": 280, "left": -20, "attrs": {} },
+    { "type": "wokwi-text", "id": "lbl_temp", "top": 360, "left": 100, "attrs": { "text": "Temperature (33)" } },
+    { "type": "wokwi-potentiometer", "id": "pot_temp", "top": 280, "left": 100, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$if:serial", "rx", [] ],
+    [ "esp:RX", "$if:serial", "tx", [] ],
+
+    [ "esp:GND.1", "oled:GND", "black", [] ],
+    [ "esp:3V3", "oled:VCC", "red", [] ],
+    [ "esp:22", "oled:SCL", "yellow", [] ],
+    [ "esp:21", "oled:SDA", "green", [] ],
+
+    [ "esp:26", "led_valve:A", "green", [] ],
+    [ "esp:GND.1", "led_valve:C", "black", [] ],
+
+    [ "esp:3V3", "pot_ph:VCC", "red", [] ],
+    [ "esp:GND.1", "pot_ph:GND", "black", [] ],
+    [ "esp:34", "pot_ph:SIG", "green", [] ],
+
+    [ "esp:3V3", "pot_tds:VCC", "red", [] ],
+    [ "esp:GND.1", "pot_tds:GND", "black", [] ],
+    [ "esp:35", "pot_tds:SIG", "green", [] ],
+
+    [ "esp:3V3", "pot_turb:VCC", "red", [] ],
+    [ "esp:GND.1", "pot_turb:GND", "black", [] ],
+    [ "esp:32", "pot_turb:SIG", "green", [] ],
+
+    [ "esp:3V3", "pot_temp:VCC", "red", [] ],
+    [ "esp:GND.1", "pot_temp:GND", "black", [] ],
+    [ "esp:33", "pot_temp:SIG", "green", [] ]
+  ],
+  "dependencies": {}
+}

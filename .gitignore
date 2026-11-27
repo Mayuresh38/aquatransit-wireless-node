@@ -1,0 +1,29 @@
+# PlatformIO Build Cache & Dependencies
+.pio
+.pio/build
+.pio/libdeps
+
+# Editor & IDE configurations
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.env
+venv/
+env/
+.pytest_cache/
+
+# SQLite runtime locks & journals
+*.db-journal
+*.db-wal
+*.db-shm
+
+# OS Metadata
+.DS_Store
+Thumbs.db
+ehthumbs.db

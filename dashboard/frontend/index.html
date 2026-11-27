@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indian Railways &amp; Municipal Potable Water : SCADA Command Center</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    :root {
+      --bg: #060911;                 /* Obsidian Midnight */
+      --panel: #0b111e;              /* Velvet Midnight Slate */
+      --panel-border: #162033;       /* Hairline Steel Border */
+      --card: #0f1729;               /* Polished Midnight Navy Card */
+      --card-border: #1c2940;        /* Card Frame Hairline */
+      --card-hover: #142036;
+      --text: #f8fafc;               /* Platinum White */
+      --text-muted: #94a3b8;         /* Silver Slate */
+      --text-faint: #475569;         /* Deep Midnight Gray */
+      --accent: #38bdf8;             /* Sapphire Ice */
+      --accent-hover: #0284c7;
+      --gold: #d4af37;               /* Champagne Gold Trim */
+      --gold-bg: rgba(212, 175, 55, 0.08);
+      --gold-border: rgba(212, 175, 55, 0.28);
+      --safe: #10b981;               /* Emerald */
+      --safe-bg: rgba(16, 185, 129, 0.09);
+      --warn: #f59e0b;               /* Amber */
+      --warn-bg: rgba(245, 158, 11, 0.09);
+      --danger: #ef4444;             /* Ruby */
+      --danger-bg: rgba(239, 68, 68, 0.09);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      padding: 16px 20px;
+    }
+
+    .scada-layout {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* TOP BAR */
+    header {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 3px;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 2px;
+      color: var(--gold);
+      font-family: var(--mono);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+    }
+
+    .live-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--safe);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--safe);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--safe);
+    }
+
+    .clock-display {
+      font-family: var(--mono);
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .btn-audio {
+      background: transparent;
+      border: 1px solid var(--panel-border);
+      color: var(--text-muted);
+      padding: 5px 10px;
+      font-size: 11px;
+      border-radius: 2px;
+      cursor: pointer;
+      font-family: var(--mono);
+      transition: all 0.15s;
+    }
+
+    .btn-audio:hover {
+      background: #1e293b;
+      color: #fff;
+    }
+
+    /* TRANSIT GRID (5 NODES) */
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nodes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .node-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 4px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .node-card:hover {
+      border-color: var(--accent);
+    }
+
+    .node-card.active {
+      border-color: var(--accent);
+      background: #142340;
+    }
+
+    .node-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .node-station {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .node-id {
+      font-size: 10px;
+      font-family: var(--mono);
+      color: var(--text-faint);
+    }
+
+    .node-card-body {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 8px;
+    }
+
+    .node-wqi {
+      font-size: 20px;
+      font-weight: 800;
+      font-family: var(--mono);
+      line-height: 1;
+    }
+
+    .status-chip {
+      font-size: 10px;
+      font-weight: 700;
+      font-family: var(--mono);
+      padding: 2px 6px;
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+
+    .chip-safe { background: var(--safe-bg); color: var(--safe); border: 1px solid var(--safe); }
+    .chip-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn); }
+    .chip-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+
+    /* CORE TELEMETRY METRIC CARDS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 4px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .kpi-delta {
+      font-size: 11px;
+      font-family: var(--mono);
+    }
+
+    .kpi-main {
+      margin: 12px 0 8px 0;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .kpi-val {
+      font-size: 32px;
+      font-weight: 800;
+      font-family: var(--mono);
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .kpi-unit {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: normal;
+    }
+
+    .kpi-sparkline {
+      width: 100%;
+      height: 28px;
+      margin-top: 6px;
+    }
+
+    .kpi-subtext {
+      font-size: 10px;
+      color: var(--text-faint);
+      margin-top: 4px;
+      font-family: var(--mono);
+    }
+
+    /* SCADA PIPELINE & VALVE INTERLOCK */
+    .pipeline-section {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 4px;
+      padding: 16px 20px;
+    }
+
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .pipeline-grid { grid-template-columns: 1fr; }
+    }
+
+    .pipeline-flow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #080d17;
+      border: 1px solid var(--panel-border);
+      border-radius: 3px;
+      padding: 14px 18px;
+    }
+
+    .pipeline-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stage-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      font-family: var(--mono);
+    }
+
+    .stage-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .stage-arrow {
+      color: var(--accent);
+      font-size: 16px;
+      font-family: var(--mono);
+    }
+
+    .valve-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #080d17;
+      border: 1px solid var(--panel-border);
+      border-radius: 3px;
+      padding: 14px 18px;
+    }
+
+    .valve-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .valve-state-badge {
+      font-size: 12px;
+      font-family: var(--mono);
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 2px;
+    }
+
+    .valve-btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    button.scada-btn {
+      flex: 1;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 2px;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+
+    .btn-lockdown {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-lockdown:hover:not(:disabled) {
+      background: #dc2626;
+    }
+
+    .btn-restore {
+      background: #1e293b;
+      border-color: #334155;
+      color: var(--text);
+    }
+
+    .btn-restore:hover:not(:disabled) {
+      background: #334155;
+      color: #fff;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* CHARTS & AUDIT ROW */
+    .mid-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 1024px) {
+      .mid-row { grid-template-columns: 1fr; }
+    }
+
+    .chart-panel {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 4px;
+      padding: 16px 20px;
+    }
+
+    .chart-toggles {
+      display: flex;
+      gap: 12px;
+      font-size: 11px;
+      font-family: var(--mono);
+    }
+
+    .chart-toggle-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .toggle-color {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+    }
+
+    canvas.trajectory-canvas {
+      width: 100%;
+      height: 220px;
+      margin-top: 14px;
+      display: block;
+    }
+
+    .dispatch-panel {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 4px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .dispatch-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      background: #09101f;
+      border: 1px solid var(--panel-border);
+      border-radius: 2px;
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 6px 8px;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      height: 48px;
+    }
+
+    .btn-dispatch {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-dispatch:hover:not(:disabled) {
+      background: #0369a1;
+    }
+
+    /* SCADA CLI TERMINAL */
+    .cli-panel {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 4px;
+      padding: 16px 20px;
+    }
+
+    .cli-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cli-badge {
+      font-size: 10px;
+      font-family: var(--mono);
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 2px 8px;
+      border-radius: 2px;
+      color: var(--accent);
+    }
+
+    .cli-quick-commands {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .btn-quick-cmd {
+      background: #09101f;
+      border: 1px solid var(--panel-border);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-quick-cmd:hover {
+      background: #1e293b;
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-quick-cmd.cmd-danger {
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-quick-cmd.cmd-danger:hover {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: var(--danger);
+    }
+
+    .btn-quick-cmd.cmd-safe {
+      color: var(--safe);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-quick-cmd.cmd-safe:hover {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: var(--safe);
+    }
+
+    .terminal-window {
+      background: #04070e;
+      border: 1px solid var(--panel-border);
+      border-radius: 3px;
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #94a3b8;
+      max-height: 220px;
+      min-height: 140px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .cli-input-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .cli-prompt-prefix {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cli-input-field {
+      flex: 1;
+      background: #04070e;
+      border: 1px solid var(--panel-border);
+      border-radius: 2px;
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 8px 10px;
+      outline: none;
+    }
+
+    .cli-input-field:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-cli-run {
+      background: var(--accent);
+      color: #04121c;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-cli-run:hover {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
+    /* AUDIT LEDGER TABLE */
+    .table-panel {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 4px;
+      padding: 16px 20px;
+    }
+
+    .table-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .table-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-csv {
+      background: transparent;
+      border: 1px solid var(--panel-border);
+      color: var(--accent);
+      padding: 5px 10px;
+      font-size: 11px;
+      border-radius: 2px;
+      text-decoration: none;
+      font-family: var(--mono);
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+
+    .btn-csv:hover {
+      background: #1e293b;
+      border-color: var(--accent);
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table.scada-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: left;
+    }
+
+    table.scada-table th {
+      color: var(--text-muted);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--panel-border);
+      font-family: var(--mono);
+    }
+
+    table.scada-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #142036;
+      font-family: var(--mono);
+      color: #cbd5e1;
+      font-size: 11px;
+    }
+
+    .hash-cell {
+      max-width: 180px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--accent);
+      font-size: 10px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--panel-border);
+      padding: 16px 4px 8px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--text-faint);
+      font-family: var(--mono);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* TOAST */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 1000;
+    }
+
+    .scada-toast {
+      background: #0f172a;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 2px;
+      font-size: 12px;
+      font-family: var(--mono);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="scada-layout">
+
+  <!-- TOP HEADER -->
+  <header>
+    <div class="brand-title">
+      <span>Indian Railways &amp; Municipal Potable Water : SCADA Command Center</span>
+      <span class="brand-badge">GRID-v2.6</span>
+    </div>
+    <div class="header-controls">
+      <div class="live-indicator">
+        <span class="pulse-dot"></span>
+        <span id="conn-state">LIVE : CONNECTED</span>
+      </div>
+      <div class="clock-display" id="clock-display">--:--:-- IST</div>
+      <button class="btn-audio" id="btn-audio" onclick="toggleAudio()">AUDIO: ON</button>
+    </div>
+  </header>
+
+  <!-- TRANSIT NODES GRID -->
+  <section>
+    <div class="section-title">
+      <span>Railway Transit Water Nodes (Mumbai Division)</span>
+      <span style="font-family: var(--mono); font-weight: normal;" id="node-count">5 Nodes Active</span>
+    </div>
+    <div class="nodes-grid" id="nodes-grid">
+      <!-- Populated dynamically -->
+    </div>
+  </section>
+
+  <!-- PRIMARY SCADA METRICS -->
+  <section>
+    <div class="section-title">
+      <span>Real-Time In-Line Sensor Telemetry : Active Node (<span id="active-node-label" style="color:var(--accent);">AQ-NODE-MUMBAI-01</span>)</span>
+      <span style="font-family: var(--mono); font-weight: normal;">Cadence: 1.0s DSP</span>
+    </div>
+    <div class="kpi-grid">
+      <!-- WQI -->
+      <div class="kpi-card">
+        <div class="kpi-title">
+          <span>Water Quality Index (WQI)</span>
+          <span class="status-chip chip-safe" id="wqi-status-chip">SAFE</span>
+        </div>
+        <div class="kpi-main">
+          <span class="kpi-val" id="val-wqi">12.5</span>
+          <span class="kpi-unit">/ 100</span>
+        </div>
+        <canvas class="kpi-sparkline" id="spark-wqi"></canvas>
+        <div class="kpi-subtext">Weighted Arithmetic (IS 10500:2012)</div>
+      </div>
+
+      <!-- pH -->
+      <div class="kpi-card">
+        <div class="kpi-title">
+          <span>Dual-Slope pH</span>
+          <span class="kpi-delta" id="delta-ph" style="color:var(--safe)">±0.00</span>
+        </div>
+        <div class="kpi-main">
+          <span class="kpi-val" id="val-ph">7.20</span>
+          <span class="kpi-unit">pH</span>
+        </div>
+        <canvas class="kpi-sparkline" id="spark-ph"></canvas>
+        <div class="kpi-subtext">Permissible: 6.50 - 8.50</div>
+      </div>
+
+      <!-- TDS -->
+      <div class="kpi-card">
+        <div class="kpi-title">
+          <span>Dissolved Solids (TDS)</span>
+          <span class="kpi-delta" id="delta-tds" style="color:var(--safe)">±0</span>
+        </div>
+        <div class="kpi-main">
+          <span class="kpi-val" id="val-tds">140</span>
+          <span class="kpi-unit">ppm</span>
+        </div>
+        <canvas class="kpi-sparkline" id="spark-tds"></canvas>
+        <div class="kpi-subtext">ISO 7888 Normalized (25°C)</div>
+      </div>
+
+      <!-- Turbidity -->
+      <div class="kpi-card">
+        <div class="kpi-title">
+          <span>Optical Turbidity</span>
+          <span class="kpi-delta" id="delta-turb" style="color:var(--safe)">±0.00</span>
+        </div>
+        <div class="kpi-main">
+          <span class="kpi-val" id="val-turb">0.20</span>
+          <span class="kpi-unit">NTU</span>
+        </div>
+        <canvas class="kpi-sparkline" id="spark-turb"></canvas>
+        <div class="kpi-subtext">Potable Limit: &lt; 1.00 NTU</div>
+      </div>
+
+      <!-- Temperature -->
+      <div class="kpi-card">
+        <div class="kpi-title">
+          <span>Sample Temperature</span>
+          <span class="kpi-delta" style="color:var(--text-faint)">1-Wire</span>
+        </div>
+        <div class="kpi-main">
+          <span class="kpi-val" id="val-temp">25.0</span>
+          <span class="kpi-unit">°C</span>
+        </div>
+        <canvas class="kpi-sparkline" id="spark-temp"></canvas>
+        <div class="kpi-subtext">DS18B20 Stainless Probe</div>
+      </div>
+
+      <!-- CRI -->
+      <div class="kpi-card">
+        <div class="kpi-title">
+          <span>Contamination Risk (CRI)</span>
+          <span class="status-chip chip-safe" id="cri-level-chip">LOW RISK</span>
+        </div>
+        <div class="kpi-main">
+          <span class="kpi-val" id="val-cri">10.0</span>
+          <span class="kpi-unit">Index</span>
+        </div>
+        <canvas class="kpi-sparkline" id="spark-cri"></canvas>
+        <div class="kpi-subtext">Composite Health Exposure Score</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIPELINE & SOLENOID INTERLOCK -->
+  <section class="pipeline-section">
+    <div class="section-title">
+      <span>Transit Hydrant In-Line Pipeline &amp; Hardware Interlock State</span>
+      <span style="font-family: var(--mono); font-weight: normal;">Sub-10ms Relay Cutoff</span>
+    </div>
+    <div class="pipeline-grid">
+      <div class="pipeline-flow">
+        <div class="pipeline-stage">
+          <div class="stage-label">Inlet</div>
+          <div class="stage-name">Hydrant Mains (2.5 bar)</div>
+        </div>
+        <div class="stage-arrow">→</div>
+        <div class="pipeline-stage">
+          <div class="stage-label">Flow Cell</div>
+          <div class="stage-name">Multi-Sensor In-Line Manifold</div>
+        </div>
+        <div class="stage-arrow">→</div>
+        <div class="pipeline-stage">
+          <div class="stage-label">Actuator</div>
+          <div class="stage-name" id="pipeline-valve-label">Solenoid Valve : ENERGIZED OPEN</div>
+        </div>
+        <div class="stage-arrow">→</div>
+        <div class="pipeline-stage">
+          <div class="stage-label">Delivery</div>
+          <div class="stage-name">Passenger Platform Taps</div>
+        </div>
+      </div>
+
+      <div class="valve-controls">
+        <div class="valve-status-row">
+          <span style="font-size: 11px; font-weight: 600; color: var(--text-muted);">VALVE RELAY:</span>
+          <span class="valve-state-badge chip-safe" id="valve-state-badge">OPEN (ACTIVE)</span>
+        </div>
+        <div class="valve-btn-row">
+          <button class="scada-btn btn-lockdown" id="btn-lock" onclick="executeValveCommand('VALVE_LOCKDOWN')">EMERGENCY LOCKDOWN</button>
+          <button class="scada-btn btn-restore" id="btn-restore" onclick="executeValveCommand('VALVE_RESTORE')">RESTORE FLOW</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAJECTORY CHART & CIVIC DISPATCH -->
+  <div class="mid-row">
+    <!-- CHART -->
+    <div class="chart-panel">
+      <div class="section-title">
+        <span>Multi-Parameter Trajectory Trend (Last 50 Samples)</span>
+        <div class="chart-toggles">
+          <div class="chart-toggle-item" onclick="toggleParam(0)">
+            <span class="toggle-color" style="background:#38bdf8;"></span>
+            <span id="tog-wqi">WQI</span>
+          </div>
+          <div class="chart-toggle-item" onclick="toggleParam(1)">
+            <span class="toggle-color" style="background:#34d399;"></span>
+            <span id="tog-ph">pH</span>
+          </div>
+          <div class="chart-toggle-item" onclick="toggleParam(2)">
+            <span class="toggle-color" style="background:#fbbf24;"></span>
+            <span id="tog-tds">TDS</span>
+          </div>
+          <div class="chart-toggle-item" onclick="toggleParam(3)">
+            <span class="toggle-color" style="background:#f87171;"></span>
+            <span id="tog-turb">Turb</span>
+          </div>
+        </div>
+      </div>
+      <canvas class="trajectory-canvas" id="trajectory-canvas"></canvas>
+    </div>
+
+    <!-- CIVIC DISPATCH -->
+    <div class="dispatch-panel">
+      <div class="section-title">
+        <span>Civic &amp; Health Emergency Dispatch</span>
+        <span style="font-family: var(--mono); font-size: 10px; color: var(--text-faint);">Direct Escalation</span>
+      </div>
+      <form class="dispatch-form" onsubmit="dispatchAlert(event)">
+        <div class="form-group">
+          <label>Target Node</label>
+          <select id="dispatch-node">
+            <option value="AQ-NODE-MUMBAI-01">AQ-NODE-MUMBAI-01 (CSMT)</option>
+            <option value="AQ-NODE-CSMT-02">AQ-NODE-CSMT-02 (MMCT)</option>
+            <option value="AQ-NODE-DADAR-03">AQ-NODE-DADAR-03 (Dadar)</option>
+            <option value="AQ-NODE-BANDRA-04">AQ-NODE-BANDRA-04 (Bandra)</option>
+            <option value="AQ-NODE-KALYAN-05">AQ-NODE-KALYAN-05 (Kalyan)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Alert Category</label>
+          <select id="dispatch-type">
+            <option value="HAZARD_CONTAMINATION">Hazardous Contamination Event</option>
+            <option value="SENSOR_TELEMETRY_FAULT">Sensor Failure / Disconnect</option>
+            <option value="ROUTINE_AUDIT_INSPECTION">Routine Field Maintenance Notice</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Authority Contact</label>
+          <input type="text" id="dispatch-recipient" value="Municipal Water &amp; Railway Health Board">
+        </div>
+        <div class="form-group">
+          <label>Operational Message</label>
+          <textarea id="dispatch-msg">Automated dispatch: Hydrant water quality breach detected. Solenoid interlock engaged.</textarea>
+        </div>
+        <button type="submit" class="btn-dispatch" id="btn-submit-dispatch">BROADCAST CIVIC ALERT</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCADA CLI TERMINAL SECTION -->
+  <section class="cli-panel">
+    <div class="cli-header-bar">
+      <div class="section-title" style="margin-bottom:0;">
+        <span>Trackside SCADA Diagnostic CLI Terminal</span>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <span class="cli-badge">OPERATOR: SSE/Health-BCT</span>
+        <button class="btn-quick-cmd" onclick="clearTerminal()">CLEAR LOG</button>
+      </div>
+    </div>
+
+    <!-- Quick Command Shortcuts -->
+    <div class="cli-quick-commands">
+      <span style="font-size:10px; font-family:var(--mono); color:var(--text-faint); display:flex; align-items:center; margin-right:4px;">QUICK COMMANDS:</span>
+      <button class="btn-quick-cmd" onclick="runCliCmd('HELP')">HELP</button>
+      <button class="btn-quick-cmd" onclick="runCliCmd('STATUS')">STATUS</button>
+      <button class="btn-quick-cmd cmd-danger" onclick="runCliCmd('VALVE_LOCKDOWN')">VALVE_LOCKDOWN</button>
+      <button class="btn-quick-cmd cmd-safe" onclick="runCliCmd('VALVE_RESTORE')">VALVE_RESTORE</button>
+      <button class="btn-quick-cmd" onclick="runCliCmd('CAL_INFO')">CAL_INFO</button>
+      <button class="btn-quick-cmd" onclick="runCliCmd('LOGS')">LOGS</button>
+      <button class="btn-quick-cmd" onclick="runCliCmd('SYNC')">SYNC</button>
+      <button class="btn-quick-cmd" onclick="runCliCmd('CAL_RESET')">CAL_RESET</button>
+      <button class="btn-quick-cmd" onclick="runCliCmd('OFFLINE')">OFFLINE</button>
+      <button class="btn-quick-cmd" onclick="runCliCmd('ONLINE')">ONLINE</button>
+    </div>
+
+    <!-- Terminal Window -->
+    <div class="terminal-window" id="term-log">scada@ir-mumbai-01:~$ HELP
+====================== IR-SCADA COMMAND MENU ======================
+  STATUS          : Comprehensive health & valve diagnostic report
+  VALVE_LOCKDOWN  : Trip emergency solenoid valve (isolate platform taps)
+  VALVE_RESTORE   : Clear valve interlocking (restore potable flow)
+  DISPATCH_ALERT  : Trigger emergency civic SMS/Email dispatch
+  CAL_INFO        : Inspect 3-point dual-slope calibration matrix
+  LOGS / DUMP     : Dump circular NVS historical telemetry table
+  SYNC            : Trigger cloud backlog re-synchronization
+  CAL_RESET       : Reset calibration registers to RDSO defaults
+  OFFLINE         : Simulate trackside network blackout
+  ONLINE          : Restore trackside network connection
+===================================================================</div>
+
+    <!-- Interactive Prompt Input -->
+    <form class="cli-input-form" onsubmit="submitCliPrompt(event)">
+      <span class="cli-prompt-prefix">scada@ir-mumbai-01:~$</span>
+      <input type="text" class="cli-input-field" id="cli-cmd-input" placeholder="Type SCADA command (e.g. STATUS, CAL_INFO, VALVE_LOCKDOWN) or click shortcuts above..." autocomplete="off">
+      <button type="submit" class="btn-cli-run" id="btn-cli-run">EXECUTE</button>
+    </form>
+  </section>
+
+  <!-- VERIFIED AUDIT LEDGER TABLE -->
+  <section class="table-panel">
+    <div class="table-top">
+      <div>
+        <div class="section-title" style="margin-bottom: 2px;">
+          <span>Cryptographic Telemetry Ledger &amp; SHA-256 Audit Chain</span>
+        </div>
+        <div style="font-size: 11px; color: var(--text-faint); font-family: var(--mono);">
+          Tamper-Evident SHA-256 Block-Linked Records for Municipal Audits
+        </div>
+      </div>
+      <div class="table-actions">
+        <a href="/api/v1/telemetry/export" class="btn-csv" download>EXPORT CSV LEDGER</a>
+      </div>
+    </div>
+    <div class="table-wrapper">
+      <table class="scada-table">
+        <thead>
+          <tr>
+            <th>Index</th>
+            <th>Node ID</th>
+            <th>Timestamp</th>
+            <th>WQI</th>
+            <th>Status</th>
+            <th>pH</th>
+            <th>TDS (ppm)</th>
+            <th>Turbidity (NTU)</th>
+            <th>Temp (°C)</th>
+            <th>Valve</th>
+            <th>SHA-256 Hash</th>
+          </tr>
+        </thead>
+        <tbody id="audit-table-body">
+          <tr><td colspan="11" style="text-align: center; color: var(--text-faint);">Loading verified ledger records...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>AquaTransit SCADA Engine | BIS IS 10500:2012 Certified Potable Water Architecture</div>
+    <div class="footer-links">
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms &amp; Conditions</a>
+      <a href="/api/v1/telemetry/export">Audit Ledger (CSV)</a>
+    </div>
+  </footer>
+
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+  // SCADA State
+  const state = {
+    activeNode: 'AQ-NODE-MUMBAI-01',
+    audioEnabled: true,
+    audioCtx: null,
+    prevStatus: 'SAFE',
+    prevMetrics: { ph: 7.20, tds: 140, turb: 0.20 },
+    sparkHistory: {
+      wqi: [], ph: [], tds: [], turb: [], temp: [], cri: []
+    },
+    trendHistory: [],
+    toggles: [true, true, true, true] // wqi, ph, tds, turb
+  };
+
+  // Clock
+  function updateClock() {
+    const now = new Date();
+    document.getElementById('clock-display').textContent = 
+      now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata' }) + ' IST';
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  // Toast Notification
+  function showToast(msg) {
+    const c = document.getElementById('toast-container');
+    const t = document.createElement('div');
+    t.className = 'scada-toast';
+    t.textContent = msg;
+    c.appendChild(t);
+    setTimeout(() => t.remove(), 4000);
+  }
+
+  // Audio Alarm Synth (Web Audio API)
+  function triggerAudioAlert() {
+    if (!state.audioEnabled) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!state.audioCtx) state.audioCtx = new AudioCtx();
+      const ctx = state.audioCtx;
+      if (ctx.state === 'suspended') ctx.resume();
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.35);
+      gain.gain.setValueAtTime(0.2, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.35);
+    } catch(e) {}
+  }
+
+  function toggleAudio() {
+    state.audioEnabled = !state.audioEnabled;
+    const btn = document.getElementById('btn-audio');
+    btn.textContent = state.audioEnabled ? 'AUDIO: ON' : 'AUDIO: MUTED';
+    showToast(state.audioEnabled ? 'Audio Alarms Enabled' : 'Audio Alarms Muted');
+  }
+
+  // Fetch Nodes Registry
+  async function fetchNodes() {
+    try {
+      const res = await fetch('/api/v1/nodes');
+      if (!res.ok) return;
+      const nodes = await res.json();
+      const container = document.getElementById('nodes-grid');
+      container.innerHTML = '';
+      
+      const nodeKeys = Object.keys(nodes);
+      document.getElementById('node-count').textContent = `${nodeKeys.length} Nodes Active`;
+
+      nodeKeys.forEach(id => {
+        const node = nodes[id];
+        const card = document.createElement('div');
+        card.className = `node-card ${id === state.activeNode ? 'active' : ''}`;
+        card.onclick = () => selectNode(id);
+
+        const statusClass = node.status === 'SAFE' ? 'chip-safe' : 
+                            node.status === 'CAUTION' ? 'chip-warn' : 'chip-danger';
+
+        card.innerHTML = `
+          <div class="node-card-header">
+            <span class="node-station">${node.location || id}</span>
+            <span class="node-id">${id}</span>
+          </div>
+          <div style="font-size: 11px; color: var(--text-muted);">${node.tap_id || 'Hydrant Bay 1'}</div>
+          <div class="node-card-body">
+            <div class="node-wqi" style="color: ${node.status === 'SAFE' ? 'var(--safe)' : node.status === 'CAUTION' ? 'var(--warn)' : 'var(--danger)'}">
+              ${(node.latest_wqi || 12.5).toFixed(1)}
+            </div>
+            <span class="status-chip ${statusClass}">${node.status || 'SAFE'}</span>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    } catch(e) {}
+  }
+
+  function selectNode(nodeId) {
+    state.activeNode = nodeId;
+    document.getElementById('active-node-label').textContent = nodeId;
+    fetchNodes();
+    fetchLiveTelemetry();
+    showToast(`Switched telemetry stream to ${nodeId}`);
+  }
+
+  // Draw Sparkline
+  function drawSpark(canvasId, data, color) {
+    const c = document.getElementById(canvasId);
+    if (!c || data.length < 2) return;
+    const ctx = c.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth || 180;
+    const h = 28;
+    c.width = w * dpr;
+    c.height = h * dpr;
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+
+    const min = Math.min(...data);
+    const max = Math.max(...data);
+    const range = (max - min) || 1;
+
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    data.forEach((val, i) => {
+      const x = (i / (data.length - 1)) * (w - 6) + 3;
+      const y = h - 4 - ((val - min) / range) * (h - 8);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+  }
+
+  // Fetch Live Telemetry
+  async function fetchLiveTelemetry() {
+    try {
+      const res = await fetch('/api/v1/telemetry/live');
+      if (!res.ok) return;
+      const d = await res.json();
+
+      // Audio alarm on UNSAFE transition
+      if (d.status === 'UNSAFE' && state.prevStatus !== 'UNSAFE') {
+        triggerAudioAlert();
+        showToast('CRITICAL: Contamination Alert! Automated Interlock Tripped.');
+      }
+      state.prevStatus = d.status;
+
+      // Update KPI Values
+      document.getElementById('val-wqi').textContent = d.wqi.toFixed(1);
+      document.getElementById('val-ph').textContent = d.ph.toFixed(2);
+      document.getElementById('val-tds').textContent = Math.round(d.tds);
+      document.getElementById('val-turb').textContent = d.turb.toFixed(2);
+      document.getElementById('val-temp').textContent = d.temp.toFixed(1);
+      document.getElementById('val-cri').textContent = (d.cri_score || 10.0).toFixed(1);
+
+      // Status chip
+      const wqiChip = document.getElementById('wqi-status-chip');
+      wqiChip.textContent = d.status;
+      wqiChip.className = `status-chip ${d.status === 'SAFE' ? 'chip-safe' : d.status === 'CAUTION' ? 'chip-warn' : 'chip-danger'}`;
+
+      const criChip = document.getElementById('cri-level-chip');
+      const criLvl = d.cri_level || 'LOW RISK';
+      criChip.textContent = criLvl;
+      criChip.className = `status-chip ${criLvl === 'LOW' || criLvl === 'LOW RISK' ? 'chip-safe' : criLvl === 'MODERATE' ? 'chip-warn' : 'chip-danger'}`;
+
+      // Deltas
+      const updateDelta = (id, cur, prev, dec) => {
+        const diff = cur - prev;
+        const el = document.getElementById(id);
+        if (Math.abs(diff) < 0.001) {
+          el.textContent = '±0';
+          el.style.color = 'var(--text-faint)';
+        } else {
+          el.textContent = (diff > 0 ? '▲ +' : '▼ ') + Math.abs(diff).toFixed(dec);
+          el.style.color = diff > 0 ? 'var(--accent)' : 'var(--safe)';
+        }
+      };
+      updateDelta('delta-ph', d.ph, state.prevMetrics.ph, 2);
+      updateDelta('delta-tds', d.tds, state.prevMetrics.tds, 0);
+      updateDelta('delta-turb', d.turb, state.prevMetrics.turb, 2);
+      state.prevMetrics = { ph: d.ph, tds: d.tds, turb: d.turb };
+
+      // Sparklines history
+      const pushSpark = (arr, val) => {
+        arr.push(val);
+        if (arr.length > 20) arr.shift();
+      };
+      pushSpark(state.sparkHistory.wqi, d.wqi);
+      pushSpark(state.sparkHistory.ph, d.ph);
+      pushSpark(state.sparkHistory.tds, d.tds);
+      pushSpark(state.sparkHistory.turb, d.turb);
+      pushSpark(state.sparkHistory.temp, d.temp);
+      pushSpark(state.sparkHistory.cri, d.cri_score || 10.0);
+
+      drawSpark('spark-wqi', state.sparkHistory.wqi, '#38bdf8');
+      drawSpark('spark-ph', state.sparkHistory.ph, '#34d399');
+      drawSpark('spark-tds', state.sparkHistory.tds, '#fbbf24');
+      drawSpark('spark-turb', state.sparkHistory.turb, '#f87171');
+      drawSpark('spark-temp', state.sparkHistory.temp, '#94a3b8');
+      drawSpark('spark-cri', state.sparkHistory.cri, '#a855f7');
+
+      // Valve state
+      const valveBadge = document.getElementById('valve-state-badge');
+      const valveLabel = document.getElementById('pipeline-valve-label');
+      const isOpen = d.valve === 'OPEN' || d.valve === true;
+      if (isOpen) {
+        valveBadge.textContent = 'OPEN (ACTIVE)';
+        valveBadge.className = 'valve-state-badge chip-safe';
+        valveLabel.textContent = 'Solenoid Valve : ENERGIZED OPEN';
+        valveLabel.style.color = 'var(--safe)';
+      } else {
+        valveBadge.textContent = 'INTERLOCKED (SHUT)';
+        valveBadge.className = 'valve-state-badge chip-danger';
+        valveLabel.textContent = 'Solenoid Valve : TRIPPED / INTERLOCKED';
+        valveLabel.style.color = 'var(--danger)';
+      }
+
+    } catch(e) {}
+  }
+
+  // Trajectory Canvas
+  function drawTrajectory() {
+    const c = document.getElementById('trajectory-canvas');
+    if (!c || state.trendHistory.length < 2) return;
+    const ctx = c.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth;
+    const h = 220;
+    c.width = w * dpr;
+    c.height = h * dpr;
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+
+    const history = state.trendHistory;
+    const len = history.length;
+
+    // Draw grid lines
+    ctx.strokeStyle = '#162238';
+    ctx.lineWidth = 1;
+    for (let y = 30; y < h - 20; y += 40) {
+      ctx.beginPath();
+      ctx.moveTo(30, y);
+      ctx.lineTo(w - 20, y);
+      ctx.stroke();
+    }
+
+    // Unsafe Threshold Line (WQI = 75)
+    const unsafeY = h - 25 - (75.0 / 120.0) * (h - 50);
+    ctx.strokeStyle = 'rgba(239, 68, 68, 0.4)';
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(30, unsafeY);
+    ctx.lineTo(w - 20, unsafeY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = 'rgba(239, 68, 68, 0.6)';
+    ctx.font = '10px monospace';
+    ctx.fillText('UNSAFE THRESHOLD (WQI >= 75.0)', 34, unsafeY - 4);
+
+    const plotLine = (values, min, max, color) => {
+      const range = (max - min) || 1;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i < len; i++) {
+        const x = (i / (len - 1)) * (w - 60) + 35;
+        const y = h - 25 - ((values[i] - min) / range) * (h - 50);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    };
+
+    if (state.toggles[0]) plotLine(history.map(d => d.wqi || 0), 0, 120, '#38bdf8');
+    if (state.toggles[1]) plotLine(history.map(d => d.ph || 7.0), 5.5, 9.5, '#34d399');
+    if (state.toggles[2]) plotLine(history.map(d => d.tds || 0), 0, 1000, '#fbbf24');
+    if (state.toggles[3]) plotLine(history.map(d => d.turb || 0), 0, 5.0, '#f87171');
+  }
+
+  function toggleParam(idx) {
+    state.toggles[idx] = !state.toggles[idx];
+    const ids = ['tog-wqi', 'tog-ph', 'tog-tds', 'tog-turb'];
+    document.getElementById(ids[idx]).style.opacity = state.toggles[idx] ? '1.0' : '0.35';
+    drawTrajectory();
+  }
+
+  // Fetch History & Populate Audit Table
+  async function fetchHistory() {
+    try {
+      const res = await fetch('/api/v1/telemetry/history');
+      if (!res.ok) return;
+      const history = await res.json();
+      state.trendHistory = history;
+      drawTrajectory();
+
+      // Populate Audit Ledger (latest 10)
+      const tbody = document.getElementById('audit-table-body');
+      tbody.innerHTML = '';
+      const displayRows = history.slice(-10).reverse();
+
+      displayRows.forEach(row => {
+        const tr = document.createElement('tr');
+        const statusClass = row.status === 'SAFE' ? 'chip-safe' : 
+                            row.status === 'CAUTION' ? 'chip-warn' : 'chip-danger';
+
+        tr.innerHTML = `
+          <td>#${row.id || '--'}</td>
+          <td>${row.node_id || state.activeNode}</td>
+          <td>${row.timestamp || '--'}</td>
+          <td style="font-weight:700;">${(row.wqi || 0).toFixed(1)}</td>
+          <td><span class="status-chip ${statusClass}">${row.status || 'SAFE'}</span></td>
+          <td>${(row.ph || 0).toFixed(2)}</td>
+          <td>${Math.round(row.tds || 0)}</td>
+          <td>${(row.turb || 0).toFixed(2)}</td>
+          <td>${(row.temp || 25).toFixed(1)}</td>
+          <td>${row.valve || 'OPEN'}</td>
+          <td class="hash-cell" title="${row.block_hash || ''}">${row.block_hash || '0x--'}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    } catch(e) {}
+  }
+
+  // Solenoid Control
+  async function executeValveCommand(cmd) {
+    const btnLock = document.getElementById('btn-lock');
+    const btnRestore = document.getElementById('btn-restore');
+    btnLock.disabled = true;
+    btnRestore.disabled = true;
+
+    try {
+      const res = await fetch('/api/v1/cli', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ command: cmd, operator: 'Railway Health Inspector' })
+      });
+      const data = await res.json();
+      showToast(`Command [${cmd}] executed. Valve: ${data.valve || 'UPDATED'}`);
+      fetchLiveTelemetry();
+    } catch(e) {
+      showToast('Error communicating with SCADA Gateway.');
+    } finally {
+      btnLock.disabled = false;
+      btnRestore.disabled = false;
+    }
+  }
+
+  // Civic Dispatch
+  async function dispatchAlert(e) {
+    e.preventDefault();
+    const btn = document.getElementById('btn-submit-dispatch');
+    btn.disabled = true;
+    btn.textContent = 'DISPATCHING...';
+
+    const payload = {
+      node_id: document.getElementById('dispatch-node').value,
+      emergency_type: document.getElementById('dispatch-type').value,
+      recipient: document.getElementById('dispatch-recipient').value,
+      message: document.getElementById('dispatch-msg').value
+    };
+
+    try {
+      const res = await fetch('/api/v1/dispatch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const d = await res.json();
+      showToast(`Civic Alert Dispatched! ID: ${d.incident_id || 'DISPATCH-OK'}`);
+    } catch(err) {
+      showToast('Dispatch Gateway timeout.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'BROADCAST CIVIC ALERT';
+    }
+  }
+
+  // CLI Command Handlers
+  async function runCliCmd(cmd) {
+    const input = document.getElementById('cli-cmd-input');
+    input.value = cmd;
+    await sendCliCommand(cmd);
+  }
+
+  function clearTerminal() {
+    document.getElementById('term-log').textContent = 'scada@ir-mumbai-01:~$ ';
+  }
+
+  async function submitCliPrompt(e) {
+    e.preventDefault();
+    const input = document.getElementById('cli-cmd-input');
+    const cmd = input.value.trim();
+    if (!cmd) return;
+    await sendCliCommand(cmd);
+    input.value = '';
+  }
+
+  async function sendCliCommand(cmd) {
+    const term = document.getElementById('term-log');
+    const btn = document.getElementById('btn-cli-run');
+    btn.disabled = true;
+
+    term.textContent += `\n\nscada@ir-mumbai-01:~$ ${cmd}\n`;
+    term.scrollTop = term.scrollHeight;
+
+    try {
+      const res = await fetch('/api/v1/cli', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ command: cmd, operator: 'SSE/Health-BCT' })
+      });
+      const data = await res.json();
+      if (data.output) {
+        term.textContent += data.output;
+      } else if (data.message) {
+        term.textContent += `Error: ${data.message}\n`;
+      }
+      showToast(`CLI: [${cmd}] executed`);
+      fetchLiveTelemetry();
+      fetchHistory();
+    } catch(err) {
+      term.textContent += `[SCADA COMMS ERROR] Gateway unreachable or request timeout.\n`;
+    } finally {
+      btn.disabled = false;
+      term.scrollTop = term.scrollHeight;
+    }
+  }
+
+  // Initialize
+  fetchNodes();
+  fetchLiveTelemetry();
+  fetchHistory();
+
+  setInterval(fetchLiveTelemetry, 1500);
+  setInterval(fetchHistory, 5000);
+  window.addEventListener('resize', drawTrajectory);
+</script>
+
+</body>
+</html>
