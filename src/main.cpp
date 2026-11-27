@@ -69,7 +69,7 @@ const char* AP_PASS = "water1234";
 
 char wifi_ssid[64] = "Wokwi-GUEST";
 char wifi_pass[64] = "";
-char cloudApiUrl[128] = "http://192.168.1.100:5000/api/v1/telemetry";
+char cloudApiUrl[128] = "https://aquatransit-wireless-node-1.onrender.com/api/v1/telemetry";
 
 bool simulatedOffline = false;
 bool valveEnergized   = true;  // true = Valve Open (Flowing), false = Valve Locked (Shut)
@@ -268,7 +268,7 @@ void loadCalibrationFromFlash() {
   strncpy(wifi_ssid, storedSsid.c_str(), sizeof(wifi_ssid) - 1);
   strncpy(wifi_pass, storedPass.c_str(), sizeof(wifi_pass) - 1);
 
-  String storedUrl = prefs.getString("cloud_url", "http://192.168.1.100:5000/api/v1/telemetry");
+  String storedUrl = prefs.getString("cloud_url", "https://aquatransit-wireless-node-1.onrender.com/api/v1/telemetry");
   strncpy(cloudApiUrl, storedUrl.c_str(), sizeof(cloudApiUrl) - 1);
 }
 
@@ -575,7 +575,7 @@ canvas{width:100%;height:80px;background:#090d14;border-radius:2px;border:1px so
     <label style="font-size:10px;color:var(--muted);margin-top:6px;display:block">Wi-Fi Password:</label>
     <input type="text" id="wifiPass" placeholder="Station Password">
     <label style="font-size:10px;color:var(--muted);margin-top:6px;display:block">Telemetry Cloud URL:</label>
-    <input type="text" id="cloudUrl" placeholder="http://192.168.1.100:5000/api/v1/telemetry">
+    <input type="text" id="cloudUrl" placeholder="https://aquatransit-wireless-node-1.onrender.com/api/v1/telemetry">
     <button class="btn btn-accent" style="margin-top:10px" onclick="saveNetwork()">Save & Apply Settings</button>
   </div>
   <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:10px">
