@@ -8,7 +8,7 @@ import time
 from datetime import datetime, timedelta
 import urllib.parse
 
-PORT = 5000
+PORT = int(os.environ.get("PORT", 5000))
 DB_FILE = os.path.join(os.path.dirname(__file__), "telemetry.db")
 FRONTEND_DIR = os.path.join(os.path.dirname(__file__), "..", "frontend")
 

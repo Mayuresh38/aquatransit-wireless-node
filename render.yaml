@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: aquatransit-scada
+    runtime: python
+    buildCommand: pip install -r dashboard/backend/requirements.txt
+    startCommand: python dashboard/backend/server.py
+    envVars:
+      - key: PORT
+        value: 5000
