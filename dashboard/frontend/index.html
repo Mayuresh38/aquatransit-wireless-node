@@ -778,6 +778,280 @@
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* =========================================================================
+       RESPONSIVE MOBILE & TABLET LAYOUT ENGINE
+       ========================================================================= */
+
+    /* Medium Devices & Small Laptops (<= 1024px) */
+    @media (max-width: 1024px) {
+      .mid-row {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+
+    /* Tablets & Large Phones (<= 900px) */
+    @media (max-width: 900px) {
+      .pipeline-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+
+    /* Standard Mobile Phones & Handsets (<= 768px) */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px 10px 20px 10px;
+      }
+
+      .scada-layout {
+        gap: 12px;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding-bottom: 12px;
+      }
+
+      .brand-title {
+        font-size: 13px;
+        flex-wrap: wrap;
+        gap: 6px;
+        line-height: 1.4;
+      }
+
+      .brand-badge {
+        font-size: 9.5px;
+        padding: 2px 6px;
+      }
+
+      .header-controls {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 11px;
+      }
+
+      .nodes-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .node-card {
+        padding: 10px;
+      }
+
+      .node-station {
+        font-size: 12px;
+      }
+
+      .node-id {
+        font-size: 9px;
+      }
+
+      .node-wqi {
+        font-size: 18px;
+      }
+
+      .status-chip {
+        font-size: 9px;
+        padding: 2px 5px;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .kpi-card {
+        padding: 12px 10px;
+      }
+
+      .kpi-title {
+        font-size: 9.5px;
+      }
+
+      .kpi-value {
+        font-size: 22px;
+      }
+
+      .kpi-subtext {
+        font-size: 9.5px;
+      }
+
+      .pipeline-section,
+      .chart-panel,
+      .dispatch-panel,
+      .cli-panel,
+      .table-panel {
+        padding: 14px 12px;
+      }
+
+      .pipeline-flow {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        padding: 12px 10px;
+      }
+
+      .stage-arrow {
+        display: none;
+      }
+
+      .stage-label {
+        font-size: 9px;
+      }
+
+      .stage-name {
+        font-size: 12px;
+      }
+
+      .valve-controls {
+        padding: 12px 10px;
+      }
+
+      button.scada-btn {
+        padding: 10px 12px;
+        font-size: 11.5px;
+        min-height: 40px;
+      }
+
+      canvas.trajectory-canvas {
+        height: 180px;
+      }
+
+      .chart-toggles {
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 10px;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        min-height: 38px;
+        font-size: 12px;
+        padding: 8px 10px;
+      }
+
+      .btn-dispatch {
+        min-height: 42px;
+        font-size: 12px;
+      }
+
+      .cli-header-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .cli-quick-commands {
+        gap: 6px;
+      }
+
+      .btn-quick-cmd {
+        padding: 6px 10px;
+        font-size: 11px;
+        min-height: 32px;
+      }
+
+      .terminal-window {
+        max-height: 180px;
+        min-height: 120px;
+        font-size: 11px;
+        padding: 10px;
+      }
+
+      .cli-input-form {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+
+      .cli-prompt-prefix {
+        font-size: 10px;
+      }
+
+      .cli-input-field {
+        width: 100%;
+        min-height: 40px;
+        font-size: 12px;
+        box-sizing: border-box;
+      }
+
+      .btn-cli-run {
+        width: 100%;
+        min-height: 40px;
+        font-size: 12px;
+      }
+
+      .table-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .table-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .table-wrapper {
+        -webkit-overflow-scrolling: touch;
+      }
+
+      table.scada-table {
+        min-width: 520px;
+        font-size: 11px;
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+        padding: 14px 6px;
+      }
+
+      .footer-links {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .toast-container {
+        bottom: 12px;
+        left: 12px;
+        right: 12px;
+      }
+
+      .scada-toast {
+        width: 100%;
+        box-sizing: border-box;
+      }
+    }
+
+    /* Ultra-Compact Handsets (<= 420px) */
+    @media (max-width: 420px) {
+      .nodes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pipeline-flow {
+        grid-template-columns: 1fr;
+      }
+
+      .valve-btn-row {
+        flex-direction: column;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1322,7 +1596,7 @@
       drawSpark('spark-tds', state.sparkHistory.tds, '#fbbf24');
       drawSpark('spark-turb', state.sparkHistory.turb, '#f87171');
       drawSpark('spark-temp', state.sparkHistory.temp, '#94a3b8');
-      drawSpark('spark-cri', state.sparkHistory.cri, '#a855f7');
+      drawSpark('spark-cri', state.sparkHistory.cri, '#d4af37');
 
       // Valve state
       const valveBadge = document.getElementById('valve-state-badge');
@@ -1559,7 +1833,17 @@
 
   setInterval(fetchLiveTelemetry, 1500);
   setInterval(fetchHistory, 5000);
-  window.addEventListener('resize', drawTrajectory);
+  window.addEventListener('resize', () => {
+    drawTrajectory();
+    if (state.sparkHistory) {
+      drawSpark('spark-wqi', state.sparkHistory.wqi, '#38bdf8');
+      drawSpark('spark-ph', state.sparkHistory.ph, '#34d399');
+      drawSpark('spark-tds', state.sparkHistory.tds, '#fbbf24');
+      drawSpark('spark-turb', state.sparkHistory.turb, '#f87171');
+      drawSpark('spark-temp', state.sparkHistory.temp, '#94a3b8');
+      drawSpark('spark-cri', state.sparkHistory.cri, '#d4af37');
+    }
+  });
 </script>
 
 </body>
