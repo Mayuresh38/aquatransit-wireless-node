@@ -1,5 +1,6 @@
 #include <Arduino.h>
 #include <WiFi.h>
+#include <WiFiClientSecure.h>
 #include <Wire.h>
 #include <WebServer.h>
 #include <ESPmDNS.h>
@@ -116,8 +117,8 @@ const char* statusToStr(WaterStatus s) {
 // --- TIMING ENGINE ---
 const unsigned long DISPLAY_INTERVAL      = 1000;    // 1s: Sensor sampling & OLED refresh
 const unsigned long FAST_SAFETY_INTERVAL  = 10000;   // 10s: Continuous safety check & interlock
-const unsigned long BACKLOG_SYNC_INTERVAL = 45000;   // 45s: Background backlog drain
-const unsigned long ROUTINE_SYNC_CADENCE  = 150000;  // 2.5m: Routine cloud transmission
+const unsigned long BACKLOG_SYNC_INTERVAL = 30000;   // 30s: Background backlog drain
+const unsigned long ROUTINE_SYNC_CADENCE  = 10000;   // 10s: Live cloud telemetry sync
 const unsigned long RE_ALERT_THROTTLE     = 300000;  // 5m: Unsafe re-alert backoff
 
 unsigned long lastDisplayTime     = 0;
@@ -432,10 +433,26 @@ bool isNetworkAvailable() {
 bool publishCloudPayload(const char* eventType, unsigned long timeSec, float ph, float tds, float turb, float temp, float wqi, const char* statusStr) {
   if (!isNetworkAvailable()) return false;
 
+  esp_task_wdt_reset();
   HTTPClient http;
-  http.begin(cloudApiUrl);
+  WiFiClientSecure secureClient;
+  bool began = false;
+
+  if (strncmp(cloudApiUrl, "https://", 8) == 0) {
+    secureClient.setInsecure();
+    secureClient.setTimeout(10);
+    began = http.begin(secureClient, cloudApiUrl);
+  } else {
+    began = http.begin(cloudApiUrl);
+  }
+
+  if (!began) {
+    Serial.println("[CLOUD TX] Failed to initialize HTTPClient.");
+    return false;
+  }
+
   http.addHeader("Content-Type", "application/json");
-  http.setTimeout(2500);
+  http.setTimeout(10000);
 
   char payload[340];
   snprintf(payload, sizeof(payload),
@@ -444,6 +461,10 @@ bool publishCloudPayload(const char* eventType, unsigned long timeSec, float ph,
   );
 
   int httpCode = http.POST(payload);
+  esp_task_wdt_reset();
+  Serial.printf("[CLOUD TX] %s | pH=%.2f TDS=%.1f Turb=%.2f Temp=%.1f WQI=%.1f -> HTTP %d\n",
+                eventType, ph, tds, turb, temp, wqi, httpCode);
+
   if (httpCode >= 200 && httpCode < 300) {
     String resp = http.getString();
     // Bidirectional Command Downlink Execution:
@@ -1043,10 +1064,10 @@ void setup() {
   Serial.println(">>> AQUATRANSIT 100% WIRELESS SCADA NODE INITIALIZING <<<");
   Serial.println("========================================================");
 
-  // Initialize Hardware Task Watchdog (12s timeout)
-  esp_task_wdt_init(12, true);
+  // Initialize Hardware Task Watchdog (30s timeout for TLS cloud dispatch)
+  esp_task_wdt_init(30, true);
   esp_task_wdt_add(NULL);
-  Serial.println("[WDT] Hardware Task Watchdog initialized (12s threshold).");
+  Serial.println("[WDT] Hardware Task Watchdog initialized (30s threshold).");
 
   // Initialize Solenoid Valve Relay Pin (Active-High)
   pinMode(VALVE_PIN, OUTPUT);
@@ -1138,6 +1159,13 @@ void setup() {
   currentWQI = calculateWQI(currentPH, currentTDS, currentTurb);
   currentStatus = classifyStatus(currentWQI, currentStatus);
   updateOLED(currentWQI, currentStatus);
+
+  if (isNetworkAvailable()) {
+    unsigned long bootTs = getSystemTimestamp();
+    bool ok = publishCloudPayload("BOOT_SYNC", bootTs, currentPH, currentTDS, currentTurb, currentTemp, currentWQI, statusToStr(currentStatus));
+    appendFlashRecord(bootTs, currentPH, currentTDS, currentTurb, currentTemp, currentWQI, statusToStr(currentStatus), ok);
+    lastRoutineSyncTime = millis();
+  }
 
   Serial.println("[SYSTEM] Ready! Connect phone to 'AquaTransit-Node' -> 192.168.4.1\n");
 }

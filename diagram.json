@@ -16,13 +16,13 @@
     { "type": "wokwi-led", "id": "led_valve", "top": -40, "left": 160, "attrs": { "color": "green", "label": "Valve (26)" } },
 
     { "type": "wokwi-text", "id": "lbl_ph", "top": 360, "left": -260, "attrs": { "text": "pH Sensor (34)" } },
-    { "type": "wokwi-potentiometer", "id": "pot_ph", "top": 280, "left": -260, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot_ph", "top": 280, "left": -260, "attrs": { "value": "512" } },
     { "type": "wokwi-text", "id": "lbl_tds", "top": 360, "left": -140, "attrs": { "text": "TDS Sensor (35)" } },
-    { "type": "wokwi-potentiometer", "id": "pot_tds", "top": 280, "left": -140, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot_tds", "top": 280, "left": -140, "attrs": { "value": "72" } },
     { "type": "wokwi-text", "id": "lbl_turb", "top": 360, "left": -20, "attrs": { "text": "Turbidity (32)" } },
-    { "type": "wokwi-potentiometer", "id": "pot_turb", "top": 280, "left": -20, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot_turb", "top": 280, "left": -20, "attrs": { "value": "910" } },
     { "type": "wokwi-text", "id": "lbl_temp", "top": 360, "left": 100, "attrs": { "text": "Temperature (33)" } },
-    { "type": "wokwi-potentiometer", "id": "pot_temp", "top": 280, "left": 100, "attrs": {} }
+    { "type": "wokwi-potentiometer", "id": "pot_temp", "top": 280, "left": 100, "attrs": { "value": "438" } }
   ],
   "connections": [
     [ "esp:TX", "$if:serial", "rx", [] ],
