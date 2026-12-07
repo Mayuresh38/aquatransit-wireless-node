@@ -16,7 +16,7 @@
     { "type": "wokwi-led", "id": "led_valve", "top": -40, "left": 160, "attrs": { "color": "green", "label": "Valve (26)" } },
 
     { "type": "wokwi-text", "id": "lbl_ph", "top": 360, "left": -260, "attrs": { "text": "pH Sensor (34)" } },
-    { "type": "wokwi-potentiometer", "id": "pot_ph", "top": 280, "left": -260, "attrs": { "value": "512" } },
+    { "type": "wokwi-potentiometer", "id": "pot_ph", "top": 280, "left": -260, "attrs": { "value": "445" } },
     { "type": "wokwi-text", "id": "lbl_tds", "top": 360, "left": -140, "attrs": { "text": "TDS Sensor (35)" } },
     { "type": "wokwi-potentiometer", "id": "pot_tds", "top": 280, "left": -140, "attrs": { "value": "72" } },
     { "type": "wokwi-text", "id": "lbl_turb", "top": 360, "left": -20, "attrs": { "text": "Turbidity (32)" } },

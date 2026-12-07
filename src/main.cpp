@@ -411,14 +411,16 @@ float calculateWQI(float ph, float tds, float turb) {
 WaterStatus classifyStatus(float wqi, WaterStatus prev) {
   if (currentPH < 0.0) return STATUS_FAULT;
 
+  bool singleParamSafe = (currentPH >= 6.5 && currentPH <= 8.5 && currentTurb <= 5.0 && currentTDS <= 2000.0);
+
   if (prev == STATUS_UNSAFE) {
-    if (wqi < (75.0 - HYST)) {
+    if (singleParamSafe && wqi < (75.0 - HYST)) {
       return (wqi < 50.0) ? STATUS_SAFE : STATUS_CAUTIOUS;
     }
     return STATUS_UNSAFE;
   }
 
-  if (wqi >= 75.0 || currentPH < 6.5 || currentPH > 8.5 || currentTurb > 5.0 || currentTDS > 2000.0) {
+  if (wqi >= 75.0 || !singleParamSafe) {
     return STATUS_UNSAFE;
   }
   if (wqi >= 50.0) return STATUS_CAUTIOUS;
@@ -439,6 +441,7 @@ bool publishCloudPayload(const char* eventType, unsigned long timeSec, float ph,
   bool began = false;
 
   if (strncmp(cloudApiUrl, "https://", 8) == 0) {
+    // Prototype TLS: skips root CA pinning for Wokwi / dynamic PaaS certs; embed CA bundle for production.
     secureClient.setInsecure();
     secureClient.setTimeout(10);
     began = http.begin(secureClient, cloudApiUrl);
@@ -467,14 +470,14 @@ bool publishCloudPayload(const char* eventType, unsigned long timeSec, float ph,
 
   if (httpCode >= 200 && httpCode < 300) {
     String resp = http.getString();
-    // Bidirectional Command Downlink Execution:
-    if (resp.indexOf("\"valve_status\":\"INTERLOCKED\"") >= 0) {
+    // Bidirectional Command Downlink Execution (handles compact and Python spaced JSON):
+    if (resp.indexOf("\"valve_status\":\"INTERLOCKED\"") >= 0 || resp.indexOf("\"valve_status\": \"INTERLOCKED\"") >= 0) {
       if (valveEnergized) {
         Serial.println(">>> [CENTRAL SCADA OVERRIDE] Remote lockdown order received. Tripping valve. <<<");
         setValveState(false);
       }
-    } else if (resp.indexOf("\"valve_status\":\"OPEN\"") >= 0) {
-      if (!valveEnergized && currentStatus != STATUS_UNSAFE) {
+    } else if (resp.indexOf("\"valve_status\":\"OPEN\"") >= 0 || resp.indexOf("\"valve_status\": \"OPEN\"") >= 0) {
+      if (!valveEnergized && currentStatus != STATUS_UNSAFE && currentStatus != STATUS_FAULT) {
         Serial.println(">>> [CENTRAL SCADA OVERRIDE] Remote restore order received. Restoring valve. <<<");
         setValveState(true);
       }
@@ -1190,9 +1193,9 @@ void loop() {
     currentStatus = classifyStatus(currentWQI, currentStatus);
     updateOLED(currentWQI, currentStatus);
 
-    // Automatic Hardware Interlock: Trip solenoid if water breaches safety standards
-    if (currentStatus == STATUS_UNSAFE && valveEnergized) {
-      Serial.println(">>> [AUTO-INTERLOCK ENGAGED] WQI Contamination detected! Tripping valve. <<<");
+    // Automatic Hardware Interlock: Trip solenoid on contamination or probe fault
+    if ((currentStatus == STATUS_UNSAFE || currentStatus == STATUS_FAULT) && valveEnergized) {
+      Serial.printf(">>> [AUTO-INTERLOCK ENGAGED] %s detected! Tripping valve. <<<\n", statusToStr(currentStatus));
       setValveState(false);
     }
   }
@@ -1201,13 +1204,15 @@ void loop() {
   if (currentMillis - lastSafetyCheckTime >= FAST_SAFETY_INTERVAL) {
     lastSafetyCheckTime = currentMillis;
 
-    if (currentStatus == STATUS_UNSAFE) {
+    if (currentStatus == STATUS_UNSAFE || currentStatus == STATUS_FAULT) {
       if (!isHazardStateActive || (currentMillis - lastAlertDispatch >= RE_ALERT_THROTTLE)) {
         isHazardStateActive = true;
         lastAlertDispatch = currentMillis;
 
-        bool dispatched = publishCloudPayload("EMERGENCY_ALERT", timeSec, currentPH, currentTDS, currentTurb, currentTemp, currentWQI, "UNSAFE");
-        appendFlashRecord(timeSec, currentPH, currentTDS, currentTurb, currentTemp, currentWQI, "UNSAFE", dispatched);
+        const char* alertEvt = (currentStatus == STATUS_FAULT) ? "SENSOR_FAULT" : "EMERGENCY_ALERT";
+        const char* statusTxt = statusToStr(currentStatus);
+        bool dispatched = publishCloudPayload(alertEvt, timeSec, currentPH, currentTDS, currentTurb, currentTemp, currentWQI, statusTxt);
+        appendFlashRecord(timeSec, currentPH, currentTDS, currentTurb, currentTemp, currentWQI, statusTxt, dispatched);
       }
     } else if (currentStatus == STATUS_SAFE || currentStatus == STATUS_CAUTIOUS) {
       if (isHazardStateActive) {
@@ -1218,7 +1223,7 @@ void loop() {
     }
   }
 
-  // 2. BACKLOG TIER: Drain Unsynced Offline Records to Cloud (45s)
+  // 2. BACKLOG TIER: Drain Unsynced Offline Records to Cloud (30s)
   if (currentMillis - lastBacklogSyncTime >= BACKLOG_SYNC_INTERVAL) {
     lastBacklogSyncTime = currentMillis;
     if (isNetworkAvailable() && getUnsyncedCount() > 0) {
@@ -1226,7 +1231,7 @@ void loop() {
     }
   }
 
-  // 3. SLOW TIER: Routine Cloud Telemetry Sync (150s)
+  // 3. SLOW TIER: Routine Cloud Telemetry Sync (10s)
   if (currentMillis - lastRoutineSyncTime >= ROUTINE_SYNC_CADENCE) {
     lastRoutineSyncTime = currentMillis;
 

@@ -77,7 +77,7 @@ All analog sensors are mapped strictly to **ADC1** channels to prevent hardware 
 | Peripheral | ESP32 GPIO Pin | Signal Type | Function / Specification |
 | :--- | :--- | :--- | :--- |
 | **Analog pH Probe** | **GPIO 34** (ADC1_CH6) | Analog Input | 0.00 to 14.00 pH range, Dual-Slope Nernst calibration |
-| **Analog TDS Probe** | **GPIO 35** (ADC1_CH7) | Analog Input | 0 to 1000 ppm range, ISO 7888 temp compensation |
+| **Analog TDS Probe** | **GPIO 35** (ADC1_CH7) | Analog Input | 0 to 2000 ppm range, ISO 7888 temp compensation |
 | **Turbidity Optical Sensor** | **GPIO 32** (ADC1_CH4) | Analog Input | 0 to 100 NTU, quadratic photodiode voltage fitting |
 | **Temperature Sensor** | **GPIO 33** (ADC1_CH5) | Digital / 1-Wire | DS18B20 waterproof stainless probe (4.7k pull-up) |
 | **Solenoid Relay Driver** | **GPIO 26** | Digital Output | Active-HIGH optocoupled relay to NC brass valve (<10ms trip) |
@@ -107,8 +107,8 @@ $$\text{f}_{\text{comp}} = 1.0 + 0.0191 \cdot \Delta T + 0.00008 \cdot (\Delta T
 ### D. Weighted Arithmetic Water Quality Index (WQI)
 $$\text{WQI} = \frac{\sum (q_i \cdot w_i)}{\sum w_i}$$
 * **WQI < 50**: Potable / Safe (Valve open, Green status)
-* **50 <= WQI <= 75**: Cautious / Advisory (Valve open, Amber warning)
-* **WQI > 75**: Contaminated / Unsafe (Automated hardware interlock trips valve shut in <10ms, Red alert)
+* **50 <= WQI < 75**: Cautious / Advisory (Valve open, Amber warning)
+* **WQI >= 75**: Contaminated / Unsafe (Automated hardware interlock trips valve shut in <10ms, Red alert)
 
 ---
 
@@ -167,6 +167,16 @@ This tests:
 * DSP median impulse rejection algorithms
 * Probe open-circuit fault detection
 * Severe contamination interlock trip response
+* Simulation-based ML multi-horizon forecast (`GET /api/v1/forecast?node=<id>`), fault check, time-bucket resampling, and standalone cloud bundle
+
+### E. Simulation-Based Predictive ML & Cloud Deployment (Option B)
+1. Install backend + lightweight ML inference dependencies (`numpy`, `pandas`, `scikit-learn`, `xgboost`, `joblib`):
+   ```powershell
+   pip install -r dashboard/backend/requirements.txt
+   ```
+2. Self-contained serving modules and `joblib` models live inside `dashboard/backend/ml/`.
+   *(All ML forecasts and fault diagnostics are strictly **simulation-based** using public USGS river data and injected fault/clogging simulations; `server.py` falls back gracefully to `"forecast unavailable"` if ML packages are omitted.)*
+3. Deploy via `Dockerfile` or `render.yaml` to match the firmware cloud endpoint (`https://aquatransit-wireless-node-1.onrender.com/api/v1/telemetry`).
 
 ---
 

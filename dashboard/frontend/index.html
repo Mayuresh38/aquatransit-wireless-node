@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,30 +8,48 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <style>
     :root {
-      --bg: #060911;                 /* Obsidian Midnight */
-      --panel: #0b111e;              /* Velvet Midnight Slate */
-      --panel-border: #162033;       /* Hairline Steel Border */
-      --card: #0f1729;               /* Polished Midnight Navy Card */
-      --card-border: #1c2940;        /* Card Frame Hairline */
+      --bg: #060911;
+      /* Obsidian Midnight */
+      --panel: #0b111e;
+      /* Velvet Midnight Slate */
+      --panel-border: #162033;
+      /* Hairline Steel Border */
+      --card: #0f1729;
+      /* Polished Midnight Navy Card */
+      --card-border: #1c2940;
+      /* Card Frame Hairline */
       --card-hover: #142036;
-      --text: #f8fafc;               /* Platinum White */
-      --text-muted: #94a3b8;         /* Silver Slate */
-      --text-faint: #475569;         /* Deep Midnight Gray */
-      --accent: #38bdf8;             /* Sapphire Ice */
+      --text: #f8fafc;
+      /* Platinum White */
+      --text-muted: #94a3b8;
+      /* Silver Slate */
+      --text-faint: #475569;
+      /* Deep Midnight Gray */
+      --accent: #38bdf8;
+      /* Sapphire Ice */
       --accent-hover: #0284c7;
-      --gold: #d4af37;               /* Champagne Gold Trim */
+      --gold: #d4af37;
+      /* Champagne Gold Trim */
       --gold-bg: rgba(212, 175, 55, 0.08);
       --gold-border: rgba(212, 175, 55, 0.28);
-      --safe: #10b981;               /* Emerald */
+      --safe: #10b981;
+      /* Emerald */
       --safe-bg: rgba(16, 185, 129, 0.09);
-      --warn: #f59e0b;               /* Amber */
+      --warn: #f59e0b;
+      /* Amber */
       --warn-bg: rgba(245, 158, 11, 0.09);
-      --danger: #ef4444;             /* Ruby */
+      --danger: #ef4444;
+      /* Ruby */
       --danger-bg: rgba(239, 68, 68, 0.09);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       background-color: var(--bg);
       color: var(--text);
@@ -209,9 +228,23 @@
       text-transform: uppercase;
     }
 
-    .chip-safe { background: var(--safe-bg); color: var(--safe); border: 1px solid var(--safe); }
-    .chip-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn); }
-    .chip-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+    .chip-safe {
+      background: var(--safe-bg);
+      color: var(--safe);
+      border: 1px solid var(--safe);
+    }
+
+    .chip-warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid var(--warn);
+    }
+
+    .chip-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
 
     /* CORE TELEMETRY METRIC CARDS */
     .kpi-grid {
@@ -280,6 +313,173 @@
       font-family: var(--mono);
     }
 
+    /* PREDICTIVE INSIGHTS ML PANEL */
+    .predictive-section {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 4px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pred-sim-pill {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 2px;
+      letter-spacing: 0.04em;
+    }
+
+    .predictive-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1.35fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 960px) {
+      .predictive-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .predictive-chart-card {
+      background: #080d17;
+      border: 1px solid var(--panel-border);
+      border-radius: 3px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pred-chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-family: var(--mono);
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .predictive-canvas {
+      width: 100%;
+      height: 150px;
+      display: block;
+    }
+
+    .predictive-right {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .pred-banner {
+      border-radius: 3px;
+      padding: 12px 14px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pred-banner.banner-safe {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: var(--safe-bg);
+    }
+
+    .pred-banner.banner-warn {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: var(--warn-bg);
+    }
+
+    .pred-banner.banner-danger {
+      border-color: rgba(239, 68, 68, 0.5);
+      background: var(--danger-bg);
+    }
+
+    .pred-banner.banner-fault {
+      border-color: rgba(212, 175, 55, 0.55);
+      background: var(--gold-bg);
+    }
+
+    .pred-banner-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pred-banner-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .pred-banner-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--mono);
+    }
+
+    .pred-horizons-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .pred-horizons-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .pred-horizon-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 3px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pred-h-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-family: var(--mono);
+      color: var(--text-muted);
+    }
+
+    .pred-h-wqi {
+      font-size: 22px;
+      font-weight: 800;
+      font-family: var(--mono);
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .pred-h-sensors {
+      font-size: 10px;
+      font-family: var(--mono);
+      color: var(--text-faint);
+      line-height: 1.35;
+    }
+
     /* SCADA PIPELINE & VALVE INTERLOCK */
     .pipeline-section {
       background: var(--panel);
@@ -296,7 +496,9 @@
     }
 
     @media (max-width: 900px) {
-      .pipeline-grid { grid-template-columns: 1fr; }
+      .pipeline-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .pipeline-flow {
@@ -410,7 +612,9 @@
     }
 
     @media (max-width: 1024px) {
-      .mid-row { grid-template-columns: 1fr; }
+      .mid-row {
+        grid-template-columns: 1fr;
+      }
     }
 
     .chart-panel {
@@ -473,7 +677,9 @@
       margin-bottom: 4px;
     }
 
-    .form-group input, .form-group select, .form-group textarea {
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
       width: 100%;
       background: #09101f;
       border: 1px solid var(--panel-border);
@@ -770,13 +976,20 @@
       border-radius: 2px;
       font-size: 12px;
       font-family: var(--mono);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
       animation: fadeIn 0.2s ease-out;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* =========================================================================
@@ -1054,797 +1267,1121 @@
     }
   </style>
 </head>
+
 <body>
 
-<div class="scada-layout">
+  <div class="scada-layout">
 
-  <!-- TOP HEADER -->
-  <header>
-    <div class="brand-title">
-      <span>Indian Railways &amp; Municipal Potable Water : SCADA Command Center</span>
-      <span class="brand-badge">GRID-v2.6</span>
-    </div>
-    <div class="header-controls">
-      <div class="live-indicator">
-        <span class="pulse-dot"></span>
-        <span id="conn-state">LIVE : CONNECTED</span>
+    <!-- TOP HEADER -->
+    <header>
+      <div class="brand-title">
+        <span>Indian Railways &amp; Municipal Potable Water : SCADA Command Center</span>
+        <span class="brand-badge">GRID-v2.6</span>
       </div>
-      <div class="clock-display" id="clock-display">--:--:-- IST</div>
-      <button class="btn-audio" id="btn-audio" onclick="toggleAudio()">AUDIO: ON</button>
-    </div>
-  </header>
-
-  <!-- TRANSIT NODES GRID -->
-  <section>
-    <div class="section-title">
-      <span>Railway Transit Water Nodes (Mumbai Division)</span>
-      <span style="font-family: var(--mono); font-weight: normal;" id="node-count">5 Nodes Active</span>
-    </div>
-    <div class="nodes-grid" id="nodes-grid">
-      <!-- Populated dynamically -->
-    </div>
-  </section>
-
-  <!-- PRIMARY SCADA METRICS -->
-  <section>
-    <div class="section-title">
-      <span>Real-Time In-Line Sensor Telemetry : Active Node (<span id="active-node-label" style="color:var(--accent);">AQ-NODE-MUMBAI-01</span>)</span>
-      <span style="font-family: var(--mono); font-weight: normal;">Cadence: 1.0s DSP</span>
-    </div>
-    <div class="kpi-grid">
-      <!-- WQI -->
-      <div class="kpi-card">
-        <div class="kpi-title">
-          <span>Water Quality Index (WQI)</span>
-          <span class="status-chip chip-safe" id="wqi-status-chip">SAFE</span>
+      <div class="header-controls">
+        <div class="live-indicator">
+          <span class="pulse-dot"></span>
+          <span id="conn-state">LIVE : CONNECTED</span>
         </div>
-        <div class="kpi-main">
-          <span class="kpi-val" id="val-wqi">12.5</span>
-          <span class="kpi-unit">/ 100</span>
-        </div>
-        <canvas class="kpi-sparkline" id="spark-wqi"></canvas>
-        <div class="kpi-subtext">Weighted Arithmetic (IS 10500:2012)</div>
+        <div class="clock-display" id="clock-display">--:--:-- IST</div>
+        <button class="btn-audio" id="btn-audio" onclick="toggleAudio()">AUDIO: ON</button>
       </div>
+    </header>
 
-      <!-- pH -->
-      <div class="kpi-card">
-        <div class="kpi-title">
-          <span>Dual-Slope pH</span>
-          <span class="kpi-delta" id="delta-ph" style="color:var(--safe)">±0.00</span>
-        </div>
-        <div class="kpi-main">
-          <span class="kpi-val" id="val-ph">7.20</span>
-          <span class="kpi-unit">pH</span>
-        </div>
-        <canvas class="kpi-sparkline" id="spark-ph"></canvas>
-        <div class="kpi-subtext">Permissible: 6.50 - 8.50</div>
-      </div>
-
-      <!-- TDS -->
-      <div class="kpi-card">
-        <div class="kpi-title">
-          <span>Dissolved Solids (TDS)</span>
-          <span class="kpi-delta" id="delta-tds" style="color:var(--safe)">±0</span>
-        </div>
-        <div class="kpi-main">
-          <span class="kpi-val" id="val-tds">140</span>
-          <span class="kpi-unit">ppm</span>
-        </div>
-        <canvas class="kpi-sparkline" id="spark-tds"></canvas>
-        <div class="kpi-subtext">ISO 7888 Normalized (25°C)</div>
-      </div>
-
-      <!-- Turbidity -->
-      <div class="kpi-card">
-        <div class="kpi-title">
-          <span>Optical Turbidity</span>
-          <span class="kpi-delta" id="delta-turb" style="color:var(--safe)">±0.00</span>
-        </div>
-        <div class="kpi-main">
-          <span class="kpi-val" id="val-turb">0.20</span>
-          <span class="kpi-unit">NTU</span>
-        </div>
-        <canvas class="kpi-sparkline" id="spark-turb"></canvas>
-        <div class="kpi-subtext">Potable Limit: &lt; 1.00 NTU</div>
-      </div>
-
-      <!-- Temperature -->
-      <div class="kpi-card">
-        <div class="kpi-title">
-          <span>Sample Temperature</span>
-          <span class="kpi-delta" style="color:var(--text-faint)">1-Wire</span>
-        </div>
-        <div class="kpi-main">
-          <span class="kpi-val" id="val-temp">25.0</span>
-          <span class="kpi-unit">°C</span>
-        </div>
-        <canvas class="kpi-sparkline" id="spark-temp"></canvas>
-        <div class="kpi-subtext">DS18B20 Stainless Probe</div>
-      </div>
-
-      <!-- CRI -->
-      <div class="kpi-card">
-        <div class="kpi-title">
-          <span>Contamination Risk (CRI)</span>
-          <span class="status-chip chip-safe" id="cri-level-chip">LOW RISK</span>
-        </div>
-        <div class="kpi-main">
-          <span class="kpi-val" id="val-cri">10.0</span>
-          <span class="kpi-unit">Index</span>
-        </div>
-        <canvas class="kpi-sparkline" id="spark-cri"></canvas>
-        <div class="kpi-subtext">Composite Health Exposure Score</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PIPELINE & SOLENOID INTERLOCK -->
-  <section class="pipeline-section">
-    <div class="section-title">
-      <span>Transit Hydrant In-Line Pipeline &amp; Hardware Interlock State</span>
-      <span style="font-family: var(--mono); font-weight: normal;">Sub-10ms Relay Cutoff</span>
-    </div>
-    <div class="pipeline-grid">
-      <div class="pipeline-flow">
-        <div class="pipeline-stage">
-          <div class="stage-label">Inlet</div>
-          <div class="stage-name">Hydrant Mains (2.5 bar)</div>
-        </div>
-        <div class="stage-arrow">→</div>
-        <div class="pipeline-stage">
-          <div class="stage-label">Flow Cell</div>
-          <div class="stage-name">Multi-Sensor In-Line Manifold</div>
-        </div>
-        <div class="stage-arrow">→</div>
-        <div class="pipeline-stage">
-          <div class="stage-label">Actuator</div>
-          <div class="stage-name" id="pipeline-valve-label">Solenoid Valve : ENERGIZED OPEN</div>
-        </div>
-        <div class="stage-arrow">→</div>
-        <div class="pipeline-stage">
-          <div class="stage-label">Delivery</div>
-          <div class="stage-name">Passenger Platform Taps</div>
-        </div>
-      </div>
-
-      <div class="valve-controls">
-        <div class="valve-status-row">
-          <span style="font-size: 11px; font-weight: 600; color: var(--text-muted);">VALVE RELAY:</span>
-          <span class="valve-state-badge chip-safe" id="valve-state-badge">OPEN (ACTIVE)</span>
-        </div>
-        <div class="valve-btn-row">
-          <button class="scada-btn btn-lockdown" id="btn-lock" onclick="executeValveCommand('VALVE_LOCKDOWN')">EMERGENCY LOCKDOWN</button>
-          <button class="scada-btn btn-restore" id="btn-restore" onclick="executeValveCommand('VALVE_RESTORE')">RESTORE FLOW</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TRAJECTORY CHART & CIVIC DISPATCH -->
-  <div class="mid-row">
-    <!-- CHART -->
-    <div class="chart-panel">
+    <!-- TRANSIT NODES GRID -->
+    <section>
       <div class="section-title">
-        <span>Multi-Parameter Trajectory Trend (Last 50 Samples)</span>
-        <div class="chart-toggles">
-          <div class="chart-toggle-item" onclick="toggleParam(0)">
-            <span class="toggle-color" style="background:#38bdf8;"></span>
-            <span id="tog-wqi">WQI</span>
+        <span>Railway Transit Water Nodes (Mumbai Division)</span>
+        <span style="font-family: var(--mono); font-weight: normal;" id="node-count">5 Nodes Active</span>
+      </div>
+      <div class="nodes-grid" id="nodes-grid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- PRIMARY SCADA METRICS -->
+    <section>
+      <div class="section-title">
+        <span>Real-Time In-Line Sensor Telemetry : Active Node (<span id="active-node-label"
+            style="color:var(--accent);">AQ-NODE-MUMBAI-01</span>)</span>
+        <span style="font-family: var(--mono); font-weight: normal;">Cadence: 1.0s DSP</span>
+      </div>
+      <div class="kpi-grid">
+        <!-- WQI -->
+        <div class="kpi-card">
+          <div class="kpi-title">
+            <span>Water Quality Index (WQI)</span>
+            <span class="status-chip chip-safe" id="wqi-status-chip">SAFE</span>
           </div>
-          <div class="chart-toggle-item" onclick="toggleParam(1)">
-            <span class="toggle-color" style="background:#34d399;"></span>
-            <span id="tog-ph">pH</span>
+          <div class="kpi-main">
+            <span class="kpi-val" id="val-wqi">12.5</span>
+            <span class="kpi-unit">/ 100</span>
           </div>
-          <div class="chart-toggle-item" onclick="toggleParam(2)">
-            <span class="toggle-color" style="background:#fbbf24;"></span>
-            <span id="tog-tds">TDS</span>
+          <canvas class="kpi-sparkline" id="spark-wqi"></canvas>
+          <div class="kpi-subtext">Weighted Arithmetic (IS 10500:2012)</div>
+        </div>
+
+        <!-- pH -->
+        <div class="kpi-card">
+          <div class="kpi-title">
+            <span>Dual-Slope pH</span>
+            <span class="kpi-delta" id="delta-ph" style="color:var(--safe)">±0.00</span>
           </div>
-          <div class="chart-toggle-item" onclick="toggleParam(3)">
-            <span class="toggle-color" style="background:#f87171;"></span>
-            <span id="tog-turb">Turb</span>
+          <div class="kpi-main">
+            <span class="kpi-val" id="val-ph">7.20</span>
+            <span class="kpi-unit">pH</span>
+          </div>
+          <canvas class="kpi-sparkline" id="spark-ph"></canvas>
+          <div class="kpi-subtext">Permissible: 6.50 - 8.50</div>
+        </div>
+
+        <!-- TDS -->
+        <div class="kpi-card">
+          <div class="kpi-title">
+            <span>Dissolved Solids (TDS)</span>
+            <span class="kpi-delta" id="delta-tds" style="color:var(--safe)">±0</span>
+          </div>
+          <div class="kpi-main">
+            <span class="kpi-val" id="val-tds">140</span>
+            <span class="kpi-unit">ppm</span>
+          </div>
+          <canvas class="kpi-sparkline" id="spark-tds"></canvas>
+          <div class="kpi-subtext">ISO 7888 Normalized (25°C)</div>
+        </div>
+
+        <!-- Turbidity -->
+        <div class="kpi-card">
+          <div class="kpi-title">
+            <span>Optical Turbidity</span>
+            <span class="kpi-delta" id="delta-turb" style="color:var(--safe)">±0.00</span>
+          </div>
+          <div class="kpi-main">
+            <span class="kpi-val" id="val-turb">0.20</span>
+            <span class="kpi-unit">NTU</span>
+          </div>
+          <canvas class="kpi-sparkline" id="spark-turb"></canvas>
+          <div class="kpi-subtext">Potable Limit: &lt; 1.00 NTU</div>
+        </div>
+
+        <!-- Temperature -->
+        <div class="kpi-card">
+          <div class="kpi-title">
+            <span>Sample Temperature</span>
+            <span class="kpi-delta" style="color:var(--text-faint)">1-Wire</span>
+          </div>
+          <div class="kpi-main">
+            <span class="kpi-val" id="val-temp">25.0</span>
+            <span class="kpi-unit">°C</span>
+          </div>
+          <canvas class="kpi-sparkline" id="spark-temp"></canvas>
+          <div class="kpi-subtext">DS18B20 Stainless Probe</div>
+        </div>
+
+        <!-- CRI -->
+        <div class="kpi-card">
+          <div class="kpi-title">
+            <span>Contamination Risk (CRI)</span>
+            <span class="status-chip chip-safe" id="cri-level-chip">LOW RISK</span>
+          </div>
+          <div class="kpi-main">
+            <span class="kpi-val" id="val-cri">10.0</span>
+            <span class="kpi-unit">Index</span>
+          </div>
+          <canvas class="kpi-sparkline" id="spark-cri"></canvas>
+          <div class="kpi-subtext">Composite Health Exposure Score</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREDICTIVE INSIGHTS (SIMULATION-BASED ML FORECAST & FAULT DIAGNOSTICS) -->
+    <section class="predictive-section" id="predictive-insights-panel">
+      <div class="section-title">
+        <span>Predictive Insights (24h ML Water Quality Forecast &amp; Sensor Check)</span>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="pred-sim-pill">SIMULATION-BASED ML</span>
+          <select id="pred-cadence-select" onchange="fetchForecast()" style="background:#080d17; color:var(--text-muted); border:1px solid var(--card-border); font-family:var(--mono); font-size:10px; padding:2px 6px; border-radius:2px;">
+            <option value="">Cadence: Auto / Wokwi Time-Lapse</option>
+            <option value="30">Cadence: 30s Smooth Buckets</option>
+            <option value="3600">Cadence: 1h Real Hardware Avg</option>
+          </select>
+          <span id="pred-model-meta"
+            style="font-family: var(--mono); font-size: 11px; font-weight: normal; color: var(--text-muted);">Waiting
+            for forecast...</span>
+        </div>
+      </div>
+
+      <div class="predictive-grid">
+        <!-- Live vs Forecast Trajectory -->
+        <div class="predictive-chart-card">
+          <div class="pred-chart-header">
+            <span>LIVE WQI vs PREDICTED (+6h / +12h / +24h)</span>
+            <span id="pred-cross-eta" style="color: var(--accent);">WQI &gt; 50 ETA: --</span>
+          </div>
+          <canvas class="predictive-canvas" id="predictive-forecast-canvas"></canvas>
+          <div style="font-size: 10px; font-family: var(--mono); color: var(--text-faint); margin-top: 6px;">
+            Simulation-based forecast derived from predicted pH, TDS &amp; turbidity (never real railway-tap
+            validation).
+          </div>
+        </div>
+
+        <!-- Advisory Banner + Horizon Cards -->
+        <div class="predictive-right">
+          <div class="pred-banner banner-safe" id="pred-banner">
+            <div class="pred-banner-head">
+              <span class="pred-banner-title" id="pred-op-message">Initializing predictive diagnostics...</span>
+              <span class="status-chip chip-safe" id="pred-fault-chip">SENSOR CHECK OK</span>
+            </div>
+            <div class="pred-banner-sub" id="pred-fault-reason">Monitoring multi-sensor consistency...</div>
+          </div>
+
+          <div class="pred-horizons-row">
+            <div class="pred-horizon-card">
+              <div class="pred-h-top">
+                <span>LIVE WQI</span>
+                <span class="status-chip chip-safe" id="pred-chip-live">SAFE</span>
+              </div>
+              <div class="pred-h-wqi" id="pred-wqi-live">--</div>
+              <div class="pred-h-sensors" id="pred-sens-live">pH -- | TDS -- | Turb --</div>
+            </div>
+
+            <div class="pred-horizon-card">
+              <div class="pred-h-top">
+                <span>+6H FORECAST</span>
+                <span class="status-chip chip-safe" id="pred-chip-6h">--</span>
+              </div>
+              <div class="pred-h-wqi" id="pred-wqi-6h">--</div>
+              <div class="pred-h-sensors" id="pred-sens-6h">pH -- | TDS -- | Turb --</div>
+            </div>
+
+            <div class="pred-horizon-card">
+              <div class="pred-h-top">
+                <span>+12H FORECAST</span>
+                <span class="status-chip chip-safe" id="pred-chip-12h">--</span>
+              </div>
+              <div class="pred-h-wqi" id="pred-wqi-12h">--</div>
+              <div class="pred-h-sensors" id="pred-sens-12h">pH -- | TDS -- | Turb --</div>
+            </div>
+
+            <div class="pred-horizon-card">
+              <div class="pred-h-top">
+                <span>+24H FORECAST</span>
+                <span class="status-chip chip-safe" id="pred-chip-24h">--</span>
+              </div>
+              <div class="pred-h-wqi" id="pred-wqi-24h">--</div>
+              <div class="pred-h-sensors" id="pred-sens-24h">pH -- | TDS -- | Turb --</div>
+            </div>
           </div>
         </div>
       </div>
-      <canvas class="trajectory-canvas" id="trajectory-canvas"></canvas>
+    </section>
+
+    <!-- PIPELINE & SOLENOID INTERLOCK -->
+    <section class="pipeline-section">
+      <div class="section-title">
+        <span>Transit Hydrant In-Line Pipeline &amp; Hardware Interlock State</span>
+        <span style="font-family: var(--mono); font-weight: normal;">Sub-10ms Relay Cutoff</span>
+      </div>
+      <div class="pipeline-grid">
+        <div class="pipeline-flow">
+          <div class="pipeline-stage">
+            <div class="stage-label">Inlet</div>
+            <div class="stage-name">Hydrant Mains (2.5 bar)</div>
+          </div>
+          <div class="stage-arrow">→</div>
+          <div class="pipeline-stage">
+            <div class="stage-label">Flow Cell</div>
+            <div class="stage-name">Multi-Sensor In-Line Manifold</div>
+          </div>
+          <div class="stage-arrow">→</div>
+          <div class="pipeline-stage">
+            <div class="stage-label">Actuator</div>
+            <div class="stage-name" id="pipeline-valve-label">Solenoid Valve : ENERGIZED OPEN</div>
+          </div>
+          <div class="stage-arrow">→</div>
+          <div class="pipeline-stage">
+            <div class="stage-label">Delivery</div>
+            <div class="stage-name">Passenger Platform Taps</div>
+          </div>
+        </div>
+
+        <div class="valve-controls">
+          <div class="valve-status-row">
+            <span style="font-size: 11px; font-weight: 600; color: var(--text-muted);">VALVE RELAY:</span>
+            <span class="valve-state-badge chip-safe" id="valve-state-badge">OPEN (ACTIVE)</span>
+          </div>
+          <div class="valve-btn-row">
+            <button class="scada-btn btn-lockdown" id="btn-lock"
+              onclick="executeValveCommand('VALVE_LOCKDOWN')">EMERGENCY LOCKDOWN</button>
+            <button class="scada-btn btn-restore" id="btn-restore"
+              onclick="executeValveCommand('VALVE_RESTORE')">RESTORE FLOW</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAJECTORY CHART & CIVIC DISPATCH -->
+    <div class="mid-row">
+      <!-- CHART -->
+      <div class="chart-panel">
+        <div class="section-title">
+          <span>Multi-Parameter Trajectory Trend (Last 50 Samples)</span>
+          <div class="chart-toggles">
+            <div class="chart-toggle-item" onclick="toggleParam(0)">
+              <span class="toggle-color" style="background:#38bdf8;"></span>
+              <span id="tog-wqi">WQI</span>
+            </div>
+            <div class="chart-toggle-item" onclick="toggleParam(1)">
+              <span class="toggle-color" style="background:#34d399;"></span>
+              <span id="tog-ph">pH</span>
+            </div>
+            <div class="chart-toggle-item" onclick="toggleParam(2)">
+              <span class="toggle-color" style="background:#fbbf24;"></span>
+              <span id="tog-tds">TDS</span>
+            </div>
+            <div class="chart-toggle-item" onclick="toggleParam(3)">
+              <span class="toggle-color" style="background:#f87171;"></span>
+              <span id="tog-turb">Turb</span>
+            </div>
+          </div>
+        </div>
+        <canvas class="trajectory-canvas" id="trajectory-canvas"></canvas>
+      </div>
+
+      <!-- CIVIC DISPATCH -->
+      <div class="dispatch-panel">
+        <div class="section-title">
+          <span>Civic &amp; Health Emergency Dispatch</span>
+          <span style="font-family: var(--mono); font-size: 10px; color: var(--text-faint);">Direct Escalation</span>
+        </div>
+        <form class="dispatch-form" onsubmit="dispatchAlert(event)">
+          <div class="form-group">
+            <label>Target Node</label>
+            <select id="dispatch-node">
+              <option value="AQ-NODE-MUMBAI-01">AQ-NODE-MUMBAI-01 (MMCT)</option>
+              <option value="AQ-NODE-CSMT-02">AQ-NODE-CSMT-02 (CSMT)</option>
+              <option value="AQ-NODE-DADAR-03">AQ-NODE-DADAR-03 (Dadar)</option>
+              <option value="AQ-NODE-BANDRA-04">AQ-NODE-BANDRA-04 (Bandra)</option>
+              <option value="AQ-NODE-KALYAN-05">AQ-NODE-KALYAN-05 (Kalyan)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Alert Category</label>
+            <select id="dispatch-type">
+              <option value="HAZARD_CONTAMINATION">Hazardous Contamination Event</option>
+              <option value="SENSOR_TELEMETRY_FAULT">Sensor Failure / Disconnect</option>
+              <option value="ROUTINE_AUDIT_INSPECTION">Routine Field Maintenance Notice</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Authority Contact</label>
+            <input type="text" id="dispatch-recipient" value="Municipal Water &amp; Railway Health Board">
+          </div>
+          <div class="form-group">
+            <label>Operational Message</label>
+            <textarea
+              id="dispatch-msg">Automated dispatch: Hydrant water quality breach detected. Solenoid interlock engaged.</textarea>
+          </div>
+          <button type="submit" class="btn-dispatch" id="btn-submit-dispatch">BROADCAST CIVIC ALERT</button>
+        </form>
+      </div>
     </div>
 
-    <!-- CIVIC DISPATCH -->
-    <div class="dispatch-panel">
-      <div class="section-title">
-        <span>Civic &amp; Health Emergency Dispatch</span>
-        <span style="font-family: var(--mono); font-size: 10px; color: var(--text-faint);">Direct Escalation</span>
+    <!-- SCADA CLI TERMINAL SECTION -->
+    <section class="cli-panel">
+      <div class="cli-header-bar">
+        <div class="section-title" style="margin-bottom:0;">
+          <span>Trackside SCADA Diagnostic CLI Terminal</span>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="cli-badge">OPERATOR: SSE/Health-BCT</span>
+          <button class="btn-quick-cmd" onclick="clearTerminal()">CLEAR LOG</button>
+        </div>
       </div>
-      <form class="dispatch-form" onsubmit="dispatchAlert(event)">
-        <div class="form-group">
-          <label>Target Node</label>
-          <select id="dispatch-node">
-            <option value="AQ-NODE-MUMBAI-01">AQ-NODE-MUMBAI-01 (CSMT)</option>
-            <option value="AQ-NODE-CSMT-02">AQ-NODE-CSMT-02 (MMCT)</option>
-            <option value="AQ-NODE-DADAR-03">AQ-NODE-DADAR-03 (Dadar)</option>
-            <option value="AQ-NODE-BANDRA-04">AQ-NODE-BANDRA-04 (Bandra)</option>
-            <option value="AQ-NODE-KALYAN-05">AQ-NODE-KALYAN-05 (Kalyan)</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Alert Category</label>
-          <select id="dispatch-type">
-            <option value="HAZARD_CONTAMINATION">Hazardous Contamination Event</option>
-            <option value="SENSOR_TELEMETRY_FAULT">Sensor Failure / Disconnect</option>
-            <option value="ROUTINE_AUDIT_INSPECTION">Routine Field Maintenance Notice</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Authority Contact</label>
-          <input type="text" id="dispatch-recipient" value="Municipal Water &amp; Railway Health Board">
-        </div>
-        <div class="form-group">
-          <label>Operational Message</label>
-          <textarea id="dispatch-msg">Automated dispatch: Hydrant water quality breach detected. Solenoid interlock engaged.</textarea>
-        </div>
-        <button type="submit" class="btn-dispatch" id="btn-submit-dispatch">BROADCAST CIVIC ALERT</button>
+
+      <!-- Quick Command Shortcuts -->
+      <div class="cli-quick-commands">
+        <span
+          style="font-size:10px; font-family:var(--mono); color:var(--text-faint); display:flex; align-items:center; margin-right:4px;">QUICK
+          COMMANDS:</span>
+        <button class="btn-quick-cmd" onclick="runCliCmd('HELP')">HELP</button>
+        <button class="btn-quick-cmd" onclick="runCliCmd('STATUS')">STATUS</button>
+        <button class="btn-quick-cmd cmd-danger" onclick="runCliCmd('VALVE_LOCKDOWN')">VALVE_LOCKDOWN</button>
+        <button class="btn-quick-cmd cmd-safe" onclick="runCliCmd('VALVE_RESTORE')">VALVE_RESTORE</button>
+        <button class="btn-quick-cmd" onclick="runCliCmd('CAL_INFO')">CAL_INFO</button>
+        <button class="btn-quick-cmd" onclick="runCliCmd('LOGS')">LOGS</button>
+        <button class="btn-quick-cmd" onclick="runCliCmd('SYNC')">SYNC</button>
+        <button class="btn-quick-cmd" onclick="runCliCmd('CAL_RESET')">CAL_RESET</button>
+        <button class="btn-quick-cmd" onclick="runCliCmd('OFFLINE')">OFFLINE</button>
+        <button class="btn-quick-cmd" onclick="runCliCmd('ONLINE')">ONLINE</button>
+      </div>
+
+      <!-- Terminal Window -->
+      <div class="terminal-window" id="term-log">scada@ir-mumbai-01:~$ HELP
+        ====================== IR-SCADA COMMAND MENU ======================
+        STATUS : Comprehensive health & valve diagnostic report
+        VALVE_LOCKDOWN : Trip emergency solenoid valve (isolate platform taps)
+        VALVE_RESTORE : Clear valve interlocking (restore potable flow)
+        DISPATCH_ALERT : Trigger emergency civic SMS/Email dispatch
+        CAL_INFO : Inspect 3-point dual-slope calibration matrix
+        LOGS / DUMP : Dump circular NVS historical telemetry table
+        SYNC : Trigger cloud backlog re-synchronization
+        CAL_RESET : Reset calibration registers to RDSO defaults
+        OFFLINE : Simulate trackside network blackout
+        ONLINE : Restore trackside network connection
+        ===================================================================</div>
+
+      <!-- Interactive Prompt Input -->
+      <form class="cli-input-form" onsubmit="submitCliPrompt(event)">
+        <span class="cli-prompt-prefix">scada@ir-mumbai-01:~$</span>
+        <input type="text" class="cli-input-field" id="cli-cmd-input"
+          placeholder="Type SCADA command (e.g. STATUS, CAL_INFO, VALVE_LOCKDOWN) or click shortcuts above..."
+          autocomplete="off">
+        <button type="submit" class="btn-cli-run" id="btn-cli-run">EXECUTE</button>
       </form>
-    </div>
+    </section>
+
+    <!-- VERIFIED AUDIT LEDGER TABLE -->
+    <section class="table-panel">
+      <div class="table-top">
+        <div>
+          <div class="section-title" style="margin-bottom: 2px;">
+            <span>Cryptographic Telemetry Ledger &amp; SHA-256 Audit Chain</span>
+          </div>
+          <div style="font-size: 11px; color: var(--text-faint); font-family: var(--mono);">
+            Tamper-Evident SHA-256 Block-Linked Records for Municipal Audits
+          </div>
+        </div>
+        <div class="table-actions">
+          <a href="/api/v1/telemetry/export" class="btn-csv" download>EXPORT CSV LEDGER</a>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table class="scada-table">
+          <thead>
+            <tr>
+              <th>Index</th>
+              <th>Node ID</th>
+              <th>Timestamp</th>
+              <th>WQI</th>
+              <th>Status</th>
+              <th>pH</th>
+              <th>TDS (ppm)</th>
+              <th>Turbidity (NTU)</th>
+              <th>Temp (°C)</th>
+              <th>Valve</th>
+              <th>SHA-256 Hash</th>
+            </tr>
+          </thead>
+          <tbody id="audit-table-body">
+            <tr>
+              <td colspan="11" style="text-align: center; color: var(--text-faint);">Loading verified ledger records...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div>AquaTransit SCADA Engine | BIS IS 10500:2012 Certified Potable Water Architecture</div>
+      <div class="footer-links">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms &amp; Conditions</a>
+        <a href="/api/v1/telemetry/export">Audit Ledger (CSV)</a>
+      </div>
+    </footer>
+
   </div>
 
-  <!-- SCADA CLI TERMINAL SECTION -->
-  <section class="cli-panel">
-    <div class="cli-header-bar">
-      <div class="section-title" style="margin-bottom:0;">
-        <span>Trackside SCADA Diagnostic CLI Terminal</span>
-      </div>
-      <div style="display:flex; gap:8px; align-items:center;">
-        <span class="cli-badge">OPERATOR: SSE/Health-BCT</span>
-        <button class="btn-quick-cmd" onclick="clearTerminal()">CLEAR LOG</button>
-      </div>
-    </div>
+  <div class="toast-container" id="toast-container"></div>
 
-    <!-- Quick Command Shortcuts -->
-    <div class="cli-quick-commands">
-      <span style="font-size:10px; font-family:var(--mono); color:var(--text-faint); display:flex; align-items:center; margin-right:4px;">QUICK COMMANDS:</span>
-      <button class="btn-quick-cmd" onclick="runCliCmd('HELP')">HELP</button>
-      <button class="btn-quick-cmd" onclick="runCliCmd('STATUS')">STATUS</button>
-      <button class="btn-quick-cmd cmd-danger" onclick="runCliCmd('VALVE_LOCKDOWN')">VALVE_LOCKDOWN</button>
-      <button class="btn-quick-cmd cmd-safe" onclick="runCliCmd('VALVE_RESTORE')">VALVE_RESTORE</button>
-      <button class="btn-quick-cmd" onclick="runCliCmd('CAL_INFO')">CAL_INFO</button>
-      <button class="btn-quick-cmd" onclick="runCliCmd('LOGS')">LOGS</button>
-      <button class="btn-quick-cmd" onclick="runCliCmd('SYNC')">SYNC</button>
-      <button class="btn-quick-cmd" onclick="runCliCmd('CAL_RESET')">CAL_RESET</button>
-      <button class="btn-quick-cmd" onclick="runCliCmd('OFFLINE')">OFFLINE</button>
-      <button class="btn-quick-cmd" onclick="runCliCmd('ONLINE')">ONLINE</button>
-    </div>
+  <script>
+    // SCADA State
+    const state = {
+      activeNode: 'AQ-NODE-MUMBAI-01',
+      audioEnabled: true,
+      audioCtx: null,
+      prevStatus: 'SAFE',
+      prevMetrics: { ph: 7.20, tds: 140, turb: 0.20 },
+      sparkHistory: {
+        wqi: [], ph: [], tds: [], turb: [], temp: [], cri: []
+      },
+      trendHistory: [],
+      toggles: [true, true, true, true], // wqi, ph, tds, turb
+      latestLive: null,
+      latestForecast: null
+    };
 
-    <!-- Terminal Window -->
-    <div class="terminal-window" id="term-log">scada@ir-mumbai-01:~$ HELP
-====================== IR-SCADA COMMAND MENU ======================
-  STATUS          : Comprehensive health & valve diagnostic report
-  VALVE_LOCKDOWN  : Trip emergency solenoid valve (isolate platform taps)
-  VALVE_RESTORE   : Clear valve interlocking (restore potable flow)
-  DISPATCH_ALERT  : Trigger emergency civic SMS/Email dispatch
-  CAL_INFO        : Inspect 3-point dual-slope calibration matrix
-  LOGS / DUMP     : Dump circular NVS historical telemetry table
-  SYNC            : Trigger cloud backlog re-synchronization
-  CAL_RESET       : Reset calibration registers to RDSO defaults
-  OFFLINE         : Simulate trackside network blackout
-  ONLINE          : Restore trackside network connection
-===================================================================</div>
+    // Clock
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock-display').textContent =
+        now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata' }) + ' IST';
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
 
-    <!-- Interactive Prompt Input -->
-    <form class="cli-input-form" onsubmit="submitCliPrompt(event)">
-      <span class="cli-prompt-prefix">scada@ir-mumbai-01:~$</span>
-      <input type="text" class="cli-input-field" id="cli-cmd-input" placeholder="Type SCADA command (e.g. STATUS, CAL_INFO, VALVE_LOCKDOWN) or click shortcuts above..." autocomplete="off">
-      <button type="submit" class="btn-cli-run" id="btn-cli-run">EXECUTE</button>
-    </form>
-  </section>
+    // Toast Notification
+    function showToast(msg) {
+      const c = document.getElementById('toast-container');
+      const t = document.createElement('div');
+      t.className = 'scada-toast';
+      t.textContent = msg;
+      c.appendChild(t);
+      setTimeout(() => t.remove(), 4000);
+    }
 
-  <!-- VERIFIED AUDIT LEDGER TABLE -->
-  <section class="table-panel">
-    <div class="table-top">
-      <div>
-        <div class="section-title" style="margin-bottom: 2px;">
-          <span>Cryptographic Telemetry Ledger &amp; SHA-256 Audit Chain</span>
-        </div>
-        <div style="font-size: 11px; color: var(--text-faint); font-family: var(--mono);">
-          Tamper-Evident SHA-256 Block-Linked Records for Municipal Audits
-        </div>
-      </div>
-      <div class="table-actions">
-        <a href="/api/v1/telemetry/export" class="btn-csv" download>EXPORT CSV LEDGER</a>
-      </div>
-    </div>
-    <div class="table-wrapper">
-      <table class="scada-table">
-        <thead>
-          <tr>
-            <th>Index</th>
-            <th>Node ID</th>
-            <th>Timestamp</th>
-            <th>WQI</th>
-            <th>Status</th>
-            <th>pH</th>
-            <th>TDS (ppm)</th>
-            <th>Turbidity (NTU)</th>
-            <th>Temp (°C)</th>
-            <th>Valve</th>
-            <th>SHA-256 Hash</th>
-          </tr>
-        </thead>
-        <tbody id="audit-table-body">
-          <tr><td colspan="11" style="text-align: center; color: var(--text-faint);">Loading verified ledger records...</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+    // Audio Alarm Synth (Web Audio API)
+    function triggerAudioAlert() {
+      if (!state.audioEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!state.audioCtx) state.audioCtx = new AudioCtx();
+        const ctx = state.audioCtx;
+        if (ctx.state === 'suspended') ctx.resume();
 
-  <!-- FOOTER -->
-  <footer>
-    <div>AquaTransit SCADA Engine | BIS IS 10500:2012 Certified Potable Water Architecture</div>
-    <div class="footer-links">
-      <a href="/privacy.html">Privacy Policy</a>
-      <a href="/terms.html">Terms &amp; Conditions</a>
-      <a href="/api/v1/telemetry/export">Audit Ledger (CSV)</a>
-    </div>
-  </footer>
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.35);
+        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.01, ctx.currentTime + 0.35);
 
-</div>
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+      } catch (e) { }
+    }
 
-<div class="toast-container" id="toast-container"></div>
+    function toggleAudio() {
+      state.audioEnabled = !state.audioEnabled;
+      const btn = document.getElementById('btn-audio');
+      btn.textContent = state.audioEnabled ? 'AUDIO: ON' : 'AUDIO: MUTED';
+      showToast(state.audioEnabled ? 'Audio Alarms Enabled' : 'Audio Alarms Muted');
+    }
 
-<script>
-  // SCADA State
-  const state = {
-    activeNode: 'AQ-NODE-MUMBAI-01',
-    audioEnabled: true,
-    audioCtx: null,
-    prevStatus: 'SAFE',
-    prevMetrics: { ph: 7.20, tds: 140, turb: 0.20 },
-    sparkHistory: {
-      wqi: [], ph: [], tds: [], turb: [], temp: [], cri: []
-    },
-    trendHistory: [],
-    toggles: [true, true, true, true] // wqi, ph, tds, turb
-  };
+    // Fetch Nodes Registry
+    async function fetchNodes() {
+      try {
+        const res = await fetch('/api/v1/nodes');
+        if (!res.ok) return;
+        const nodes = await res.json();
+        const container = document.getElementById('nodes-grid');
+        container.innerHTML = '';
 
-  // Clock
-  function updateClock() {
-    const now = new Date();
-    document.getElementById('clock-display').textContent = 
-      now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata' }) + ' IST';
-  }
-  setInterval(updateClock, 1000);
-  updateClock();
+        const nodeKeys = Object.keys(nodes);
+        document.getElementById('node-count').textContent = `${nodeKeys.length} Nodes Active`;
 
-  // Toast Notification
-  function showToast(msg) {
-    const c = document.getElementById('toast-container');
-    const t = document.createElement('div');
-    t.className = 'scada-toast';
-    t.textContent = msg;
-    c.appendChild(t);
-    setTimeout(() => t.remove(), 4000);
-  }
+        nodeKeys.forEach(id => {
+          const node = nodes[id];
+          const card = document.createElement('div');
+          card.className = `node-card ${id === state.activeNode ? 'active' : ''}`;
+          card.onclick = () => selectNode(id);
 
-  // Audio Alarm Synth (Web Audio API)
-  function triggerAudioAlert() {
-    if (!state.audioEnabled) return;
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!state.audioCtx) state.audioCtx = new AudioCtx();
-      const ctx = state.audioCtx;
-      if (ctx.state === 'suspended') ctx.resume();
+          const statusClass = node.status === 'SAFE' ? 'chip-safe' :
+            node.status === 'CAUTION' ? 'chip-warn' : 'chip-danger';
 
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(880, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.35);
-      gain.gain.setValueAtTime(0.2, ctx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.01, ctx.currentTime + 0.35);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.35);
-    } catch(e) {}
-  }
-
-  function toggleAudio() {
-    state.audioEnabled = !state.audioEnabled;
-    const btn = document.getElementById('btn-audio');
-    btn.textContent = state.audioEnabled ? 'AUDIO: ON' : 'AUDIO: MUTED';
-    showToast(state.audioEnabled ? 'Audio Alarms Enabled' : 'Audio Alarms Muted');
-  }
-
-  // Fetch Nodes Registry
-  async function fetchNodes() {
-    try {
-      const res = await fetch('/api/v1/nodes');
-      if (!res.ok) return;
-      const nodes = await res.json();
-      const container = document.getElementById('nodes-grid');
-      container.innerHTML = '';
-      
-      const nodeKeys = Object.keys(nodes);
-      document.getElementById('node-count').textContent = `${nodeKeys.length} Nodes Active`;
-
-      nodeKeys.forEach(id => {
-        const node = nodes[id];
-        const card = document.createElement('div');
-        card.className = `node-card ${id === state.activeNode ? 'active' : ''}`;
-        card.onclick = () => selectNode(id);
-
-        const statusClass = node.status === 'SAFE' ? 'chip-safe' : 
-                            node.status === 'CAUTION' ? 'chip-warn' : 'chip-danger';
-
-        card.innerHTML = `
+          const wqiVal = node.wqi ?? node.latest_wqi ?? 12.5;
+          card.innerHTML = `
           <div class="node-card-header">
-            <span class="node-station">${node.location || id}</span>
+            <span class="node-station">${node.name || node.location || id}</span>
             <span class="node-id">${id}</span>
           </div>
-          <div style="font-size: 11px; color: var(--text-muted);">${node.tap_id || 'Hydrant Bay 1'}</div>
+          <div style="font-size: 11px; color: var(--text-muted);">${node.asset || node.tap_id || 'Hydrant Bay 1'}</div>
           <div class="node-card-body">
             <div class="node-wqi" style="color: ${node.status === 'SAFE' ? 'var(--safe)' : node.status === 'CAUTION' ? 'var(--warn)' : 'var(--danger)'}">
-              ${(node.latest_wqi || 12.5).toFixed(1)}
+              ${Number(wqiVal).toFixed(1)}
             </div>
             <span class="status-chip ${statusClass}">${node.status || 'SAFE'}</span>
           </div>
         `;
-        container.appendChild(card);
-      });
-    } catch(e) {}
-  }
-
-  function selectNode(nodeId) {
-    state.activeNode = nodeId;
-    document.getElementById('active-node-label').textContent = nodeId;
-    fetchNodes();
-    fetchLiveTelemetry();
-    showToast(`Switched telemetry stream to ${nodeId}`);
-  }
-
-  // Draw Sparkline
-  function drawSpark(canvasId, data, color) {
-    const c = document.getElementById(canvasId);
-    if (!c || data.length < 2) return;
-    const ctx = c.getContext('2d');
-    const dpr = window.devicePixelRatio || 1;
-    const w = c.clientWidth || 180;
-    const h = 28;
-    c.width = w * dpr;
-    c.height = h * dpr;
-    ctx.scale(dpr, dpr);
-    ctx.clearRect(0, 0, w, h);
-
-    const min = Math.min(...data);
-    const max = Math.max(...data);
-    const range = (max - min) || 1;
-
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    data.forEach((val, i) => {
-      const x = (i / (data.length - 1)) * (w - 6) + 3;
-      const y = h - 4 - ((val - min) / range) * (h - 8);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    });
-    ctx.stroke();
-  }
-
-  // Fetch Live Telemetry
-  async function fetchLiveTelemetry() {
-    try {
-      const res = await fetch('/api/v1/telemetry/live');
-      if (!res.ok) return;
-      const d = await res.json();
-
-      // Audio alarm on UNSAFE transition
-      if (d.status === 'UNSAFE' && state.prevStatus !== 'UNSAFE') {
-        triggerAudioAlert();
-        showToast('CRITICAL: Contamination Alert! Automated Interlock Tripped.');
-      }
-      state.prevStatus = d.status;
-
-      // Update KPI Values
-      document.getElementById('val-wqi').textContent = d.wqi.toFixed(1);
-      document.getElementById('val-ph').textContent = d.ph.toFixed(2);
-      document.getElementById('val-tds').textContent = Math.round(d.tds);
-      document.getElementById('val-turb').textContent = d.turb.toFixed(2);
-      document.getElementById('val-temp').textContent = d.temp.toFixed(1);
-      document.getElementById('val-cri').textContent = (d.cri_score || 10.0).toFixed(1);
-
-      // Status chip
-      const wqiChip = document.getElementById('wqi-status-chip');
-      wqiChip.textContent = d.status;
-      wqiChip.className = `status-chip ${d.status === 'SAFE' ? 'chip-safe' : d.status === 'CAUTION' ? 'chip-warn' : 'chip-danger'}`;
-
-      const criChip = document.getElementById('cri-level-chip');
-      const criLvl = d.cri_level || 'LOW RISK';
-      criChip.textContent = criLvl;
-      criChip.className = `status-chip ${criLvl === 'LOW' || criLvl === 'LOW RISK' ? 'chip-safe' : criLvl === 'MODERATE' ? 'chip-warn' : 'chip-danger'}`;
-
-      // Deltas
-      const updateDelta = (id, cur, prev, dec) => {
-        const diff = cur - prev;
-        const el = document.getElementById(id);
-        if (Math.abs(diff) < 0.001) {
-          el.textContent = '±0';
-          el.style.color = 'var(--text-faint)';
-        } else {
-          el.textContent = (diff > 0 ? '▲ +' : '▼ ') + Math.abs(diff).toFixed(dec);
-          el.style.color = diff > 0 ? 'var(--accent)' : 'var(--safe)';
-        }
-      };
-      updateDelta('delta-ph', d.ph, state.prevMetrics.ph, 2);
-      updateDelta('delta-tds', d.tds, state.prevMetrics.tds, 0);
-      updateDelta('delta-turb', d.turb, state.prevMetrics.turb, 2);
-      state.prevMetrics = { ph: d.ph, tds: d.tds, turb: d.turb };
-
-      // Sparklines history
-      const pushSpark = (arr, val) => {
-        arr.push(val);
-        if (arr.length > 20) arr.shift();
-      };
-      pushSpark(state.sparkHistory.wqi, d.wqi);
-      pushSpark(state.sparkHistory.ph, d.ph);
-      pushSpark(state.sparkHistory.tds, d.tds);
-      pushSpark(state.sparkHistory.turb, d.turb);
-      pushSpark(state.sparkHistory.temp, d.temp);
-      pushSpark(state.sparkHistory.cri, d.cri_score || 10.0);
-
-      drawSpark('spark-wqi', state.sparkHistory.wqi, '#38bdf8');
-      drawSpark('spark-ph', state.sparkHistory.ph, '#34d399');
-      drawSpark('spark-tds', state.sparkHistory.tds, '#fbbf24');
-      drawSpark('spark-turb', state.sparkHistory.turb, '#f87171');
-      drawSpark('spark-temp', state.sparkHistory.temp, '#94a3b8');
-      drawSpark('spark-cri', state.sparkHistory.cri, '#d4af37');
-
-      // Valve state
-      const valveBadge = document.getElementById('valve-state-badge');
-      const valveLabel = document.getElementById('pipeline-valve-label');
-      const isOpen = d.valve === 'OPEN' || d.valve === true;
-      if (isOpen) {
-        valveBadge.textContent = 'OPEN (ACTIVE)';
-        valveBadge.className = 'valve-state-badge chip-safe';
-        valveLabel.textContent = 'Solenoid Valve : ENERGIZED OPEN';
-        valveLabel.style.color = 'var(--safe)';
-      } else {
-        valveBadge.textContent = 'INTERLOCKED (SHUT)';
-        valveBadge.className = 'valve-state-badge chip-danger';
-        valveLabel.textContent = 'Solenoid Valve : TRIPPED / INTERLOCKED';
-        valveLabel.style.color = 'var(--danger)';
-      }
-
-    } catch(e) {}
-  }
-
-  // Trajectory Canvas
-  function drawTrajectory() {
-    const c = document.getElementById('trajectory-canvas');
-    if (!c || state.trendHistory.length < 2) return;
-    const ctx = c.getContext('2d');
-    const dpr = window.devicePixelRatio || 1;
-    const w = c.clientWidth;
-    const h = 220;
-    c.width = w * dpr;
-    c.height = h * dpr;
-    ctx.scale(dpr, dpr);
-    ctx.clearRect(0, 0, w, h);
-
-    const history = state.trendHistory;
-    const len = history.length;
-
-    // Draw grid lines
-    ctx.strokeStyle = '#162238';
-    ctx.lineWidth = 1;
-    for (let y = 30; y < h - 20; y += 40) {
-      ctx.beginPath();
-      ctx.moveTo(30, y);
-      ctx.lineTo(w - 20, y);
-      ctx.stroke();
+          container.appendChild(card);
+        });
+      } catch (e) { }
     }
 
-    // Unsafe Threshold Line (WQI = 75)
-    const unsafeY = h - 25 - (75.0 / 120.0) * (h - 50);
-    ctx.strokeStyle = 'rgba(239, 68, 68, 0.4)';
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    ctx.moveTo(30, unsafeY);
-    ctx.lineTo(w - 20, unsafeY);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    ctx.fillStyle = 'rgba(239, 68, 68, 0.6)';
-    ctx.font = '10px monospace';
-    ctx.fillText('UNSAFE THRESHOLD (WQI >= 75.0)', 34, unsafeY - 4);
-
-    const plotLine = (values, min, max, color) => {
-      const range = (max - min) || 1;
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      for (let i = 0; i < len; i++) {
-        const x = (i / (len - 1)) * (w - 60) + 35;
-        const y = h - 25 - ((values[i] - min) / range) * (h - 50);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-    };
-
-    if (state.toggles[0]) plotLine(history.map(d => d.wqi || 0), 0, 120, '#38bdf8');
-    if (state.toggles[1]) plotLine(history.map(d => d.ph || 7.0), 5.5, 9.5, '#34d399');
-    if (state.toggles[2]) plotLine(history.map(d => d.tds || 0), 0, 1000, '#fbbf24');
-    if (state.toggles[3]) plotLine(history.map(d => d.turb || 0), 0, 5.0, '#f87171');
-  }
-
-  function toggleParam(idx) {
-    state.toggles[idx] = !state.toggles[idx];
-    const ids = ['tog-wqi', 'tog-ph', 'tog-tds', 'tog-turb'];
-    document.getElementById(ids[idx]).style.opacity = state.toggles[idx] ? '1.0' : '0.35';
-    drawTrajectory();
-  }
-
-  // Fetch History & Populate Audit Table
-  async function fetchHistory() {
-    try {
-      const res = await fetch('/api/v1/telemetry/history');
-      if (!res.ok) return;
-      const history = await res.json();
-      state.trendHistory = history;
-      drawTrajectory();
-
-      // Populate Audit Ledger (latest 10)
-      const tbody = document.getElementById('audit-table-body');
-      tbody.innerHTML = '';
-      const displayRows = history.slice(-10).reverse();
-
-      displayRows.forEach(row => {
-        const tr = document.createElement('tr');
-        const statusClass = row.status === 'SAFE' ? 'chip-safe' : 
-                            row.status === 'CAUTION' ? 'chip-warn' : 'chip-danger';
-
-        tr.innerHTML = `
-          <td>#${row.id || '--'}</td>
-          <td>${row.node_id || state.activeNode}</td>
-          <td>${row.timestamp || '--'}</td>
-          <td style="font-weight:700;">${(row.wqi || 0).toFixed(1)}</td>
-          <td><span class="status-chip ${statusClass}">${row.status || 'SAFE'}</span></td>
-          <td>${(row.ph || 0).toFixed(2)}</td>
-          <td>${Math.round(row.tds || 0)}</td>
-          <td>${(row.turb || 0).toFixed(2)}</td>
-          <td>${(row.temp || 25).toFixed(1)}</td>
-          <td>${row.valve || 'OPEN'}</td>
-          <td class="hash-cell" title="${row.block_hash || ''}">${row.block_hash || '0x--'}</td>
-        `;
-        tbody.appendChild(tr);
-      });
-    } catch(e) {}
-  }
-
-  // Solenoid Control
-  async function executeValveCommand(cmd) {
-    const btnLock = document.getElementById('btn-lock');
-    const btnRestore = document.getElementById('btn-restore');
-    btnLock.disabled = true;
-    btnRestore.disabled = true;
-
-    try {
-      const res = await fetch('/api/v1/cli', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ command: cmd, operator: 'Railway Health Inspector' })
-      });
-      const data = await res.json();
-      showToast(`Command [${cmd}] executed. Valve: ${data.valve || 'UPDATED'}`);
-      fetchLiveTelemetry();
-    } catch(e) {
-      showToast('Error communicating with SCADA Gateway.');
-    } finally {
-      btnLock.disabled = false;
-      btnRestore.disabled = false;
-    }
-  }
-
-  // Civic Dispatch
-  async function dispatchAlert(e) {
-    e.preventDefault();
-    const btn = document.getElementById('btn-submit-dispatch');
-    btn.disabled = true;
-    btn.textContent = 'DISPATCHING...';
-
-    const payload = {
-      node_id: document.getElementById('dispatch-node').value,
-      emergency_type: document.getElementById('dispatch-type').value,
-      recipient: document.getElementById('dispatch-recipient').value,
-      message: document.getElementById('dispatch-msg').value
-    };
-
-    try {
-      const res = await fetch('/api/v1/dispatch', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const d = await res.json();
-      showToast(`Civic Alert Dispatched! ID: ${d.incident_id || 'DISPATCH-OK'}`);
-    } catch(err) {
-      showToast('Dispatch Gateway timeout.');
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'BROADCAST CIVIC ALERT';
-    }
-  }
-
-  // CLI Command Handlers
-  async function runCliCmd(cmd) {
-    const input = document.getElementById('cli-cmd-input');
-    input.value = cmd;
-    await sendCliCommand(cmd);
-  }
-
-  function clearTerminal() {
-    document.getElementById('term-log').textContent = 'scada@ir-mumbai-01:~$ ';
-  }
-
-  async function submitCliPrompt(e) {
-    e.preventDefault();
-    const input = document.getElementById('cli-cmd-input');
-    const cmd = input.value.trim();
-    if (!cmd) return;
-    await sendCliCommand(cmd);
-    input.value = '';
-  }
-
-  async function sendCliCommand(cmd) {
-    const term = document.getElementById('term-log');
-    const btn = document.getElementById('btn-cli-run');
-    btn.disabled = true;
-
-    term.textContent += `\n\nscada@ir-mumbai-01:~$ ${cmd}\n`;
-    term.scrollTop = term.scrollHeight;
-
-    try {
-      const res = await fetch('/api/v1/cli', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ command: cmd, operator: 'SSE/Health-BCT' })
-      });
-      const data = await res.json();
-      if (data.output) {
-        term.textContent += data.output;
-      } else if (data.message) {
-        term.textContent += `Error: ${data.message}\n`;
-      }
-      showToast(`CLI: [${cmd}] executed`);
+    function selectNode(nodeId) {
+      state.activeNode = nodeId;
+      document.getElementById('active-node-label').textContent = nodeId;
+      fetchNodes();
       fetchLiveTelemetry();
       fetchHistory();
-    } catch(err) {
-      term.textContent += `[SCADA COMMS ERROR] Gateway unreachable or request timeout.\n`;
-    } finally {
-      btn.disabled = false;
+      fetchForecast();
+      showToast(`Switched telemetry stream to ${nodeId}`);
+    }
+
+    // Draw Sparkline
+    function drawSpark(canvasId, data, color) {
+      const c = document.getElementById(canvasId);
+      if (!c || data.length < 2) return;
+      const ctx = c.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      const w = c.clientWidth || 180;
+      const h = 28;
+      c.width = w * dpr;
+      c.height = h * dpr;
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      const min = Math.min(...data);
+      const max = Math.max(...data);
+      const range = (max - min) || 1;
+
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      data.forEach((val, i) => {
+        const x = (i / (data.length - 1)) * (w - 6) + 3;
+        const y = h - 4 - ((val - min) / range) * (h - 8);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+
+    // Fetch Live Telemetry
+    async function fetchLiveTelemetry() {
+      try {
+        const res = await fetch(`/api/v1/telemetry/live?node=${encodeURIComponent(state.activeNode)}`);
+        if (!res.ok) return;
+        const d = await res.json();
+
+        const phVal = d.pH ?? d.ph ?? 7.0;
+        const ml = d.predictive_ml || {};
+        const criScore = ml.cri_score ?? d.cri_score ?? 10.0;
+        const criLvl = ml.risk_level || d.cri_level || 'LOW RISK';
+        const valveVal = d.valve_status ?? d.valve;
+
+        // Audio alarm on UNSAFE or FAULT transition
+        if ((d.status === 'UNSAFE' || d.status === 'FAULT') && state.prevStatus !== d.status) {
+          triggerAudioAlert();
+          showToast(`CRITICAL: ${d.status === 'FAULT' ? 'Probe Fault' : 'Contamination Alert'}! Automated Interlock Tripped.`);
+        }
+        state.prevStatus = d.status;
+
+        // Update KPI Values
+        document.getElementById('val-wqi').textContent = Number(d.wqi).toFixed(1);
+        document.getElementById('val-ph').textContent = Number(phVal).toFixed(2);
+        document.getElementById('val-tds').textContent = Math.round(d.tds);
+        document.getElementById('val-turb').textContent = Number(d.turb).toFixed(2);
+        document.getElementById('val-temp').textContent = Number(d.temp).toFixed(1);
+        document.getElementById('val-cri').textContent = Number(criScore).toFixed(1);
+
+        // Status chip
+        const wqiChip = document.getElementById('wqi-status-chip');
+        wqiChip.textContent = d.status;
+        wqiChip.className = `status-chip ${d.status === 'SAFE' ? 'chip-safe' : d.status === 'CAUTION' ? 'chip-warn' : 'chip-danger'}`;
+
+        const criChip = document.getElementById('cri-level-chip');
+        criChip.textContent = criLvl;
+        criChip.className = `status-chip ${criLvl === 'LOW' || criLvl === 'LOW RISK' ? 'chip-safe' : criLvl === 'MODERATE' ? 'chip-warn' : 'chip-danger'}`;
+
+        // Deltas
+        const updateDelta = (id, cur, prev, dec) => {
+          const diff = cur - prev;
+          const el = document.getElementById(id);
+          if (Math.abs(diff) < 0.001) {
+            el.textContent = '±0';
+            el.style.color = 'var(--text-faint)';
+          } else {
+            el.textContent = (diff > 0 ? '▲ +' : '▼ ') + Math.abs(diff).toFixed(dec);
+            el.style.color = diff > 0 ? 'var(--accent)' : 'var(--safe)';
+          }
+        };
+        updateDelta('delta-ph', phVal, state.prevMetrics.ph, 2);
+        updateDelta('delta-tds', d.tds, state.prevMetrics.tds, 0);
+        updateDelta('delta-turb', d.turb, state.prevMetrics.turb, 2);
+        state.prevMetrics = { ph: phVal, tds: d.tds, turb: d.turb };
+
+        // Sparklines history
+        const pushSpark = (arr, val) => {
+          arr.push(val);
+          if (arr.length > 20) arr.shift();
+        };
+        pushSpark(state.sparkHistory.wqi, d.wqi);
+        pushSpark(state.sparkHistory.ph, phVal);
+        pushSpark(state.sparkHistory.tds, d.tds);
+        pushSpark(state.sparkHistory.turb, d.turb);
+        pushSpark(state.sparkHistory.temp, d.temp);
+        pushSpark(state.sparkHistory.cri, criScore);
+
+        drawSpark('spark-wqi', state.sparkHistory.wqi, '#38bdf8');
+        drawSpark('spark-ph', state.sparkHistory.ph, '#34d399');
+        drawSpark('spark-tds', state.sparkHistory.tds, '#fbbf24');
+        drawSpark('spark-turb', state.sparkHistory.turb, '#f87171');
+        drawSpark('spark-temp', state.sparkHistory.temp, '#94a3b8');
+        drawSpark('spark-cri', state.sparkHistory.cri, '#d4af37');
+
+        state.latestLive = d;
+        // Valve state
+        const valveBadge = document.getElementById('valve-state-badge');
+        const valveLabel = document.getElementById('pipeline-valve-label');
+        const isOpen = valveVal === 'OPEN' || valveVal === true;
+        if (isOpen) {
+          valveBadge.textContent = 'OPEN (ACTIVE)';
+          valveBadge.className = 'valve-state-badge chip-safe';
+          valveLabel.textContent = 'Solenoid Valve : ENERGIZED OPEN';
+          valveLabel.style.color = 'var(--safe)';
+        } else {
+          valveBadge.textContent = 'INTERLOCKED (SHUT)';
+          valveBadge.className = 'valve-state-badge chip-danger';
+          valveLabel.textContent = 'Solenoid Valve : TRIPPED / INTERLOCKED';
+          valveLabel.style.color = 'var(--danger)';
+        }
+
+      } catch (e) { }
+    }
+
+    // Trajectory Canvas
+    function drawTrajectory() {
+      const c = document.getElementById('trajectory-canvas');
+      if (!c || state.trendHistory.length < 2) return;
+      const ctx = c.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      const w = c.clientWidth;
+      const h = 220;
+      c.width = w * dpr;
+      c.height = h * dpr;
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      const history = state.trendHistory;
+      const len = history.length;
+
+      // Draw grid lines
+      ctx.strokeStyle = '#162238';
+      ctx.lineWidth = 1;
+      for (let y = 30; y < h - 20; y += 40) {
+        ctx.beginPath();
+        ctx.moveTo(30, y);
+        ctx.lineTo(w - 20, y);
+        ctx.stroke();
+      }
+
+      // Unsafe Threshold Line (WQI = 75)
+      const unsafeY = h - 25 - (75.0 / 120.0) * (h - 50);
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.4)';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(30, unsafeY);
+      ctx.lineTo(w - 20, unsafeY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = 'rgba(239, 68, 68, 0.6)';
+      ctx.font = '10px monospace';
+      ctx.fillText('UNSAFE THRESHOLD (WQI >= 75.0)', 34, unsafeY - 4);
+
+      const plotLine = (values, min, max, color) => {
+        const range = (max - min) || 1;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i < len; i++) {
+          const x = (i / (len - 1)) * (w - 60) + 35;
+          const y = h - 25 - ((values[i] - min) / range) * (h - 50);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      };
+
+      if (state.toggles[0]) plotLine(history.map(d => d.wqi || 0), 0, 120, '#38bdf8');
+      if (state.toggles[1]) plotLine(history.map(d => d.pH ?? d.ph ?? 7.0), 5.5, 9.5, '#34d399');
+      if (state.toggles[2]) plotLine(history.map(d => d.tds || 0), 0, 1000, '#fbbf24');
+      if (state.toggles[3]) plotLine(history.map(d => d.turb || 0), 0, 5.0, '#f87171');
+    }
+
+    function toggleParam(idx) {
+      state.toggles[idx] = !state.toggles[idx];
+      const ids = ['tog-wqi', 'tog-ph', 'tog-tds', 'tog-turb'];
+      document.getElementById(ids[idx]).style.opacity = state.toggles[idx] ? '1.0' : '0.35';
+      drawTrajectory();
+    }
+
+    // Fetch History & Populate Audit Table
+    async function fetchHistory() {
+      try {
+        const res = await fetch(`/api/v1/telemetry/history?node=${encodeURIComponent(state.activeNode)}`);
+        if (!res.ok) return;
+        const history = await res.json();
+        state.trendHistory = history;
+        drawTrajectory();
+
+        // Populate Audit Ledger (latest 10)
+        const tbody = document.getElementById('audit-table-body');
+        tbody.innerHTML = '';
+        const displayRows = history.slice(-10).reverse();
+
+        displayRows.forEach(row => {
+          const tr = document.createElement('tr');
+          const statusClass = row.status === 'SAFE' ? 'chip-safe' :
+            row.status === 'CAUTION' ? 'chip-warn' : 'chip-danger';
+
+          const rowPh = row.pH ?? row.ph ?? 0;
+          const rowHash = row.sha256_hash || row.block_hash || '';
+          tr.innerHTML = `
+          <td>#${row.id || '--'}</td>
+          <td>${row.node || row.node_id || state.activeNode}</td>
+          <td>${row.received_at || row.timestamp || '--'}</td>
+          <td style="font-weight:700;">${Number(row.wqi || 0).toFixed(1)}</td>
+          <td><span class="status-chip ${statusClass}">${row.status || 'SAFE'}</span></td>
+          <td>${Number(rowPh).toFixed(2)}</td>
+          <td>${Math.round(row.tds || 0)}</td>
+          <td>${Number(row.turb || 0).toFixed(2)}</td>
+          <td>${Number(row.temp || 25).toFixed(1)}</td>
+          <td>${row.valve || 'OPEN'}</td>
+          <td class="hash-cell" title="${rowHash}">${rowHash || '0x--'}</td>
+        `;
+          tbody.appendChild(tr);
+        });
+      } catch (e) { }
+    }
+
+    // Solenoid Control
+    async function executeValveCommand(cmd) {
+      const btnLock = document.getElementById('btn-lock');
+      const btnRestore = document.getElementById('btn-restore');
+      btnLock.disabled = true;
+      btnRestore.disabled = true;
+
+      try {
+        const res = await fetch('/api/v1/cli', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ command: cmd, node: state.activeNode, operator: 'Railway Health Inspector' })
+        });
+        const data = await res.json();
+        showToast(`Command [${cmd}] executed. Valve: ${data.valve_status || data.valve || 'UPDATED'}`);
+        fetchNodes();
+        fetchLiveTelemetry();
+      } catch (e) {
+        showToast('Error communicating with SCADA Gateway.');
+      } finally {
+        btnLock.disabled = false;
+        btnRestore.disabled = false;
+      }
+    }
+
+    // Civic Dispatch
+    async function dispatchAlert(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-submit-dispatch');
+      btn.disabled = true;
+      btn.textContent = 'DISPATCHING...';
+
+      const payload = {
+        node: document.getElementById('dispatch-node').value,
+        emergency_type: document.getElementById('dispatch-type').value,
+        recipient: document.getElementById('dispatch-recipient').value,
+        message: document.getElementById('dispatch-msg').value
+      };
+
+      try {
+        const res = await fetch('/api/v1/dispatch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const d = await res.json();
+        showToast(`Civic Alert Dispatched! ID: ${d.dispatch_id || d.incident_id || 'DISPATCH-OK'}`);
+      } catch (err) {
+        showToast('Dispatch Gateway timeout.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'BROADCAST CIVIC ALERT';
+      }
+    }
+
+    // CLI Command Handlers
+    async function runCliCmd(cmd) {
+      const input = document.getElementById('cli-cmd-input');
+      input.value = cmd;
+      await sendCliCommand(cmd);
+    }
+
+    function clearTerminal() {
+      document.getElementById('term-log').textContent = 'scada@ir-mumbai-01:~$ ';
+    }
+
+    async function submitCliPrompt(e) {
+      e.preventDefault();
+      const input = document.getElementById('cli-cmd-input');
+      const cmd = input.value.trim();
+      if (!cmd) return;
+      await sendCliCommand(cmd);
+      input.value = '';
+    }
+
+    async function sendCliCommand(cmd) {
+      const term = document.getElementById('term-log');
+      const btn = document.getElementById('btn-cli-run');
+      btn.disabled = true;
+
+      term.textContent += `\n\nscada@ir-mumbai-01:~$ ${cmd}\n`;
       term.scrollTop = term.scrollHeight;
-    }
-  }
 
-  // Initialize
-  fetchNodes();
-  fetchLiveTelemetry();
-  fetchHistory();
-
-  setInterval(fetchLiveTelemetry, 1500);
-  setInterval(fetchHistory, 5000);
-  window.addEventListener('resize', () => {
-    drawTrajectory();
-    if (state.sparkHistory) {
-      drawSpark('spark-wqi', state.sparkHistory.wqi, '#38bdf8');
-      drawSpark('spark-ph', state.sparkHistory.ph, '#34d399');
-      drawSpark('spark-tds', state.sparkHistory.tds, '#fbbf24');
-      drawSpark('spark-turb', state.sparkHistory.turb, '#f87171');
-      drawSpark('spark-temp', state.sparkHistory.temp, '#94a3b8');
-      drawSpark('spark-cri', state.sparkHistory.cri, '#d4af37');
+      try {
+        const res = await fetch('/api/v1/cli', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ command: cmd, node: state.activeNode, operator: 'SSE/Health-BCT' })
+        });
+        const data = await res.json();
+        if (data.output) {
+          term.textContent += data.output;
+        } else if (data.message) {
+          term.textContent += `Error: ${data.message}\n`;
+        }
+        showToast(`CLI: [${cmd}] executed`);
+        fetchNodes();
+        fetchLiveTelemetry();
+        fetchHistory();
+      } catch (err) {
+        term.textContent += `[SCADA COMMS ERROR] Gateway unreachable or request timeout.\n`;
+      } finally {
+        btn.disabled = false;
+        term.scrollTop = term.scrollHeight;
+      }
     }
-  });
-</script>
+
+    // Draw Predictive Forecast Trajectory (Live WQI -> +6h -> +12h -> +24h)
+    function drawPredictiveForecast(forecast) {
+      const c = document.getElementById('predictive-forecast-canvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      const w = c.clientWidth || 380;
+      const h = 150;
+      c.width = w * dpr;
+      c.height = h * dpr;
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle horizontal grid
+      ctx.strokeStyle = '#162238';
+      ctx.lineWidth = 1;
+      [25, 50, 75, 100].forEach(val => {
+        const y = h - 24 - (val / 105.0) * (h - 38);
+        ctx.beginPath();
+        ctx.moveTo(34, y);
+        ctx.lineTo(w - 16, y);
+        ctx.stroke();
+      });
+
+      // Caution WQI = 50 dashed line
+      const y50 = h - 24 - (50.0 / 105.0) * (h - 38);
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(34, y50);
+      ctx.lineTo(w - 16, y50);
+      ctx.stroke();
+
+      // Unsafe WQI = 75 dashed line
+      const y75 = h - 24 - (75.0 / 105.0) * (h - 38);
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.50)';
+      ctx.beginPath();
+      ctx.moveTo(34, y75);
+      ctx.lineTo(w - 16, y75);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.85)';
+      ctx.font = '10px monospace';
+      ctx.fillText('CAUTION 50', 38, y50 - 3);
+      ctx.fillStyle = 'rgba(239, 68, 68, 0.85)';
+      ctx.fillText('UNSAFE 75', 38, y75 - 3);
+
+      if (!forecast || !forecast.available || !forecast.horizons) {
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '11px monospace';
+        ctx.fillText((forecast && forecast.message) ? forecast.message.toUpperCase() : 'FORECAST UNAVAILABLE', 38, h / 2 + 12);
+        return;
+      }
+
+      const liveWqi = Number(state.latestLive?.wqi ?? forecast.current_wqi ?? 0);
+      const h6 = forecast.horizons['+6h']?.wqi ?? liveWqi;
+      const h12 = forecast.horizons['+12h']?.wqi ?? liveWqi;
+      const h24 = forecast.horizons['+24h']?.wqi ?? liveWqi;
+      const pts = [
+        { label: 'NOW', xFrac: 0.0, yVal: liveWqi },
+        { label: '+6h', xFrac: 0.25, yVal: Number(h6) },
+        { label: '+12h', xFrac: 0.50, yVal: Number(h12) },
+        { label: '+24h', xFrac: 1.0, yVal: Number(h24) }
+      ];
+
+      const coords = pts.map(p => ({
+        label: p.label,
+        yVal: Math.max(0, Math.min(100, p.yVal)),
+        x: 38 + p.xFrac * (w - 64),
+        y: h - 24 - (Math.max(0, Math.min(100, p.yVal)) / 105.0) * (h - 38)
+      }));
+
+      const lineColor = forecast.fault_suspected
+        ? '#d4af37'
+        : (forecast.predicted_wqi >= 75 ? '#ef4444' : forecast.predicted_wqi >= 50 ? '#f59e0b' : '#38bdf8');
+
+      ctx.strokeStyle = lineColor;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      coords.forEach((pt, idx) => {
+        if (idx === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      });
+      ctx.stroke();
+
+      coords.forEach((pt, idx) => {
+        ctx.fillStyle = idx === 0 ? '#ffffff' : lineColor;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 3.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '10px monospace';
+        ctx.fillText(pt.label, pt.x - 10, h - 6);
+        ctx.fillText(pt.yVal.toFixed(1), pt.x - 10, Math.max(12, pt.y - 7));
+      });
+    }
+
+    // Fetch Simulation-Based ML Forecast & Sensor Fault Check
+    async function fetchForecast() {
+      try {
+        const cadSel = document.getElementById('pred-cadence-select');
+        const bVal = cadSel ? cadSel.value : '';
+        const bQuery = bVal ? `&bucket_sec=${encodeURIComponent(bVal)}` : '';
+        const res = await fetch(`/api/v1/forecast?node=${encodeURIComponent(state.activeNode)}${bQuery}`);
+        if (!res.ok) {
+          document.getElementById('pred-op-message').textContent = 'forecast unavailable';
+          document.getElementById('pred-fault-reason').textContent = `Forecast API returned HTTP ${res.status}`;
+          return;
+        }
+        const f = await res.json();
+        state.latestForecast = f;
+
+        const metaEl = document.getElementById('pred-model-meta');
+        const etaEl = document.getElementById('pred-cross-eta');
+        const bannerEl = document.getElementById('pred-banner');
+        const msgEl = document.getElementById('pred-op-message');
+        const faultChipEl = document.getElementById('pred-fault-chip');
+        const reasonEl = document.getElementById('pred-fault-reason');
+
+        // Always sync Live WQI card beside forecast cards
+        const liveWqi = Number(state.latestLive?.wqi ?? f.current_wqi ?? 0);
+        const livePh = Number(state.latestLive?.pH ?? state.latestLive?.ph ?? 7.0);
+        const liveTds = Number(state.latestLive?.tds ?? 0);
+        const liveTurb = Number(state.latestLive?.turb ?? 0);
+        const liveStatus = state.latestLive?.status || 'SAFE';
+        const chipCls = st => st === 'SAFE' ? 'chip-safe' : st === 'CAUTION' ? 'chip-warn' : 'chip-danger';
+
+        document.getElementById('pred-wqi-live').textContent = liveWqi.toFixed(1);
+        document.getElementById('pred-sens-live').textContent =
+          `pH ${livePh.toFixed(2)} | TDS ${Math.round(liveTds)} | Turb ${liveTurb.toFixed(2)}`;
+        const liveChip = document.getElementById('pred-chip-live');
+        liveChip.textContent = liveStatus;
+        liveChip.className = `status-chip ${chipCls(liveStatus)}`;
+
+        if (!f.available) {
+          metaEl.textContent = 'ML offline / warm-up';
+          etaEl.textContent = 'WQI > 50 ETA: --';
+          bannerEl.className = 'pred-banner banner-warn';
+          msgEl.textContent = f.message || 'forecast unavailable';
+          reasonEl.textContent = f.reason || 'Insufficient readings or ML libraries unavailable';
+          faultChipEl.textContent = 'UNAVAILABLE';
+          faultChipEl.className = 'status-chip chip-warn';
+          ['6h', '12h', '24h'].forEach(hk => {
+            document.getElementById(`pred-wqi-${hk}`).textContent = '--';
+            document.getElementById(`pred-sens-${hk}`).textContent = 'pH -- | TDS -- | Turb --';
+            const ch = document.getElementById(`pred-chip-${hk}`);
+            ch.textContent = '--';
+            ch.className = 'status-chip chip-warn';
+          });
+          drawPredictiveForecast(f);
+          return;
+        }
+
+        metaEl.textContent = f.cadence_note
+          ? `${f.model} | ${f.cadence_note}`
+          : `${f.model} | History: ${f.history_hours}h`;
+        if (f.hours_until_wqi_50 === 0 || f.hours_until_wqi_50 === 0.0) {
+          etaEl.textContent = 'WQI >= 50 NOW';
+          etaEl.style.color = 'var(--danger)';
+        } else if (f.hours_until_wqi_50 !== null && f.hours_until_wqi_50 !== undefined) {
+          etaEl.textContent = `WQI > 50 IN ~${Number(f.hours_until_wqi_50).toFixed(1)}h`;
+          etaEl.style.color = 'var(--warn)';
+        } else {
+          etaEl.textContent = 'WQI < 50 OVER 24h';
+          etaEl.style.color = 'var(--safe)';
+        }
+
+        // Operational State & Fault Banner (never hide faults)
+        if (f.fault_suspected) {
+          bannerEl.className = 'pred-banner banner-fault';
+          msgEl.textContent = f.operational_message || 'Sensor check in progress, status not verified';
+          reasonEl.textContent = f.fault_reason || 'Single-sensor fault suspected; technician verification needed';
+          faultChipEl.textContent = 'FAULT SUSPECTED';
+          faultChipEl.className = 'status-chip chip-warn';
+        } else if (f.operational_state === 'UNSAFE' || f.predicted_status === 'UNSAFE') {
+          bannerEl.className = 'pred-banner banner-danger';
+          msgEl.textContent = f.operational_message;
+          reasonEl.textContent = f.fault_reason || 'Multi-sensor contamination risk projected';
+          faultChipEl.textContent = (f.fault_event_type || 'HAZARD').toUpperCase();
+          faultChipEl.className = 'status-chip chip-danger';
+        } else if (f.early_warning || f.predicted_status === 'CAUTION') {
+          bannerEl.className = 'pred-banner banner-warn';
+          msgEl.textContent = f.operational_message;
+          reasonEl.textContent = f.fault_reason || 'Early degradation detected; plan maintenance';
+          faultChipEl.textContent = 'EARLY WARNING';
+          faultChipEl.className = 'status-chip chip-warn';
+        } else {
+          bannerEl.className = 'pred-banner banner-safe';
+          msgEl.textContent = f.operational_message;
+          reasonEl.textContent = f.history_note || f.fault_reason || 'Sensors mutually consistent';
+          faultChipEl.textContent = 'SENSORS VERIFIED';
+          faultChipEl.className = 'status-chip chip-safe';
+        }
+
+        [['+6h', '6h'], ['+12h', '12h'], ['+24h', '24h']].forEach(([apiKey, domKey]) => {
+          const hObj = (f.horizons && f.horizons[apiKey]) ? f.horizons[apiKey] : null;
+          if (!hObj) return;
+          document.getElementById(`pred-wqi-${domKey}`).textContent = Number(hObj.wqi).toFixed(1);
+          document.getElementById(`pred-sens-${domKey}`).textContent =
+            `pH ${Number(hObj.ph).toFixed(2)} | TDS ${Math.round(hObj.tds)} | Turb ${Number(hObj.turb).toFixed(2)}`;
+          const ch = document.getElementById(`pred-chip-${domKey}`);
+          ch.textContent = hObj.status;
+          ch.className = `status-chip ${chipCls(hObj.status)}`;
+        });
+
+        drawPredictiveForecast(f);
+      } catch (e) { }
+    }
+
+    // Initialize
+    fetchNodes();
+    fetchLiveTelemetry();
+    fetchHistory();
+    fetchForecast();
+
+    setInterval(fetchLiveTelemetry, 1500);
+    setInterval(fetchHistory, 5000);
+    setInterval(fetchForecast, 5000);
+    window.addEventListener('resize', () => {
+      drawTrajectory();
+      drawPredictiveForecast(state.latestForecast);
+      if (state.sparkHistory) {
+        drawSpark('spark-wqi', state.sparkHistory.wqi, '#38bdf8');
+        drawSpark('spark-ph', state.sparkHistory.ph, '#34d399');
+        drawSpark('spark-tds', state.sparkHistory.tds, '#fbbf24');
+        drawSpark('spark-turb', state.sparkHistory.turb, '#f87171');
+        drawSpark('spark-temp', state.sparkHistory.temp, '#94a3b8');
+        drawSpark('spark-cri', state.sparkHistory.cri, '#d4af37');
+      }
+    });
+  </script>
 
 </body>
+
 </html>

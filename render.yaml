@@ -7,3 +7,7 @@ services:
     envVars:
       - key: PORT
         value: 5000
+      - key: OMP_NUM_THREADS
+        value: 1
+      - key: OPENBLAS_NUM_THREADS
+        value: 1

@@ -18,7 +18,8 @@ venv/
 env/
 .pytest_cache/
 
-# SQLite runtime locks & journals
+# SQLite runtime databases, locks & journals
+*.db
 *.db-journal
 *.db-wal
 *.db-shm
